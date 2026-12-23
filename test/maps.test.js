@@ -20,6 +20,15 @@ for (const [mapId, map] of Object.entries(MAPS)) {
     for (const tile of map.rows.join('')) drawTile(blankContext, tile, 0, 0);
   });
 
+  test(`${mapId} trader spots are free and block no doorway`, () => {
+    const world = new World(mapId, map);
+    const arrivals = Object.values(MAPS).flatMap(({ warps }) => warps.map(({ destination }) => destination));
+    for (const spot of map.traderSpots) {
+      assert.ok(world.isWalkable(spot), JSON.stringify(spot));
+      assert.ok(!arrivals.some(({ mapId: arrivalMap, x, y }) => arrivalMap === mapId && x === spot.x && y === spot.y));
+    }
+  });
+
   test(`${mapId} people can be drawn`, () => {
     for (const person of map.people) drawCharacter(blankContext, person, 0, 0);
   });

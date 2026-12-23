@@ -7,12 +7,13 @@ const SHIRT_RAIL_TILE = 'h';
 const isAt = (position) => (thing) => thing.x === position.x && thing.y === position.y;
 
 export class World {
-  constructor(id, { rows, buildings, people, notices, warps }) {
+  constructor(id, { rows, buildings, traderSpots, people, notices, warps }) {
     this.id = id;
     this.rows = rows;
     this.width = rows[0].length;
     this.height = rows.length;
     this.buildings = buildings;
+    this.traderSpots = traderSpots;
     this.people = people.map((person) => ({ ...person }));
     this.notices = notices;
     this.warps = warps;
@@ -41,6 +42,14 @@ export class World {
   isWalkable(position) {
     if (!this.contains(position) || this.people.some(isAt(position))) return false;
     return WALKABLE_TILES.has(this.tileAt(position)) || this.warps.some(isAt(position));
+  }
+
+  addPerson(person) {
+    this.people = [...this.people, person];
+  }
+
+  removePerson(person) {
+    this.people = this.people.filter((other) => other !== person);
   }
 
   warpsAt(position) {

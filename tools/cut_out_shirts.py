@@ -1,7 +1,7 @@
 """Turn raw shirt art into transparent, game-sized images.
 
 Reads art/incoming/hd-shirt-<id>.png and writes assets/shirts/<id>.webp.
-Existing game images are kept, so hand repairs survive. Delete one to redo it.
+Only redoes images older than their raw art, so hand repairs survive until new art arrives.
 """
 from pathlib import Path
 
@@ -50,7 +50,7 @@ def main():
     GAME_FOLDER.mkdir(parents=True, exist_ok=True)
     for raw_path in sorted(RAW_FOLDER.glob(f"{RAW_PREFIX}*.png")):
         game_path = GAME_FOLDER / f"{raw_path.stem[len(RAW_PREFIX):]}.webp"
-        if game_path.exists():
+        if game_path.exists() and game_path.stat().st_mtime >= raw_path.stat().st_mtime:
             continue
         cut_out(Image.open(raw_path)).resize(GAME_SIZE, Image.LANCZOS).save(game_path, quality=90)
         print(f"{raw_path.name} -> {game_path.relative_to(PROJECT)}")

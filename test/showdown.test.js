@@ -5,8 +5,9 @@ import { LINES_PER_PAGE, wrapText } from '../src/dialogue.js';
 import { Game } from '../src/game.js';
 import { MAPS } from '../src/maps.js';
 import { Progress, STARTING_POUNDS } from '../src/progress.js';
+import { PORTRAIT_PATHS } from '../src/portraits.js';
 import { RIVALS, SHIRTS_PER_SHOWDOWN } from '../src/rivals.js';
-import { SHIRTS } from '../src/shirts.js';
+import { COLLECTIONS } from '../src/shirts.js';
 import { Showdown } from '../src/showdown.js';
 import { COUNT_UP_MS } from '../src/showdownScreen.js';
 import { STATS, strengthOf } from '../src/stats.js';
@@ -104,8 +105,8 @@ test('turns alternate and a stat cannot be called twice running', () => {
   assert.throws(() => showdown.call(statNamed('Condition')), /only just called/);
 });
 
-test('no shirt is outclassed by another on every stat', () => {
-  const goodCopies = SHIRTS.map(({ id }) => ({ shirtId: id, condition: 'Good' }));
+for (const { title, shirts } of COLLECTIONS) test(`none of the ${title} shirts is outclassed by another on every stat`, () => {
+  const goodCopies = shirts.map(({ id }) => ({ shirtId: id, condition: 'Good' }));
   const statsThatVary = STATS.filter(({ name }) => name !== 'Condition');
   for (const copy of goodCopies) {
     const isOutclassed = goodCopies.some((other) => statsThatVary.every((stat) => stat.valueOf(other) > stat.valueOf(copy)));
@@ -166,8 +167,8 @@ test('the longest result fits the text box', () => {
 });
 
 test('every rival has a portrait and a full team', () => {
-  for (const { portraitPath, team } of Object.values(RIVALS)) {
-    assert.ok(existsSync(new URL(`../${portraitPath}`, import.meta.url)), portraitPath);
+  for (const [id, { team }] of Object.entries(RIVALS)) {
+    assert.ok(existsSync(new URL(`../${PORTRAIT_PATHS[id]}`, import.meta.url)), id);
     assert.equal(team.length, SHIRTS_PER_SHOWDOWN);
   }
 });

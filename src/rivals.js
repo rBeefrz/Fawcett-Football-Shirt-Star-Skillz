@@ -1,11 +1,8 @@
-import { loadImages } from './images.js';
-
 export const SHIRTS_PER_SHOWDOWN = 3;
 
 export const RIVALS = {
   tarquin: {
     name: 'TARQUIN',
-    portraitPath: 'assets/portraits/rival.png',
     firstWinPrize: 15,
     rematchPrize: 5,
     defeatCost: 5,
@@ -29,8 +26,4 @@ export const RIVALS = {
 export function rivalWithId(rivalId) {
   if (!(rivalId in RIVALS)) throw new Error(`Unknown rival "${rivalId}"`);
   return { id: rivalId, ...RIVALS[rivalId] };
-}
-
-export function loadPortraits() {
-  return loadImages(Object.fromEntries(Object.entries(RIVALS).map(([id, { portraitPath }]) => [id, portraitPath])));
 }

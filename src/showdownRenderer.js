@@ -1,7 +1,7 @@
 import { wrapText } from './dialogue.js';
 import { drawText } from './font.js';
-import { drawImageOnceLoaded } from './images.js';
-import { GRASS, GREY, INK, PAPER, TEAL, WATER, YELLOW } from './palette.js';
+import { GREY, INK, PAPER, TEAL, YELLOW } from './palette.js';
+import { renderPortrait } from './portraits.js';
 import { drawShirt } from './shirtArt.js';
 import { shirtWithId } from './shirts.js';
 import { STATS } from './stats.js';
@@ -9,9 +9,6 @@ import { drawTextBox } from './textBox.js';
 
 const STAGE = { width: 160, height: 100 };
 const CHARACTER_WIDTH = 6;
-const HORIZON = 38;
-const MOWN_STRIPE_WIDTH = 16;
-const PORTRAIT = { left: 38, top: 14, width: 84, height: 84 };
 const HEADER_HEIGHT = 13;
 const CARD_SHIRT = { left: 3, top: 19, size: 72 };
 const STAT_LIST = { left: 77, top: 17, width: 80, rowHeight: 13 };
@@ -29,23 +26,7 @@ function drawCentredText(context, text, left, width, top) {
   drawText(context, text, Math.round(left + (width - text.length * CHARACTER_WIDTH) / 2), top);
 }
 
-function drawPitch(context) {
-  fillBox(context, WATER.lightest, 0, 0, STAGE.width, HORIZON);
-  for (let left = 0; left < STAGE.width; left += MOWN_STRIPE_WIDTH) {
-    const colour = (left / MOWN_STRIPE_WIDTH) % 2 === 0 ? GRASS.light : GRASS.lightest;
-    fillBox(context, colour, left, HORIZON, MOWN_STRIPE_WIDTH, STAGE.height - HORIZON);
-  }
-  fillBox(context, PAPER, 0, HORIZON, STAGE.width, 1);
-}
-
-/** Enlarged on the sharp layer, where one and a half game pixels still land on whole screen pixels. */
-function renderPortrait({ pixels, sharp, portraits }, { rivalProfile }) {
-  drawPitch(pixels);
-  sharp.save();
-  sharp.imageSmoothingEnabled = false;
-  drawImageOnceLoaded(sharp, portraits.get(rivalProfile.id), PORTRAIT);
-  sharp.restore();
-}
+const renderRival = (layers, { rivalProfile }) => renderPortrait(layers, rivalProfile.id);
 
 function drawTable(context, { score, rivalProfile }) {
   fillBox(context, TEAL.dark, 0, 0, STAGE.width, STAGE.height);
@@ -128,8 +109,8 @@ function renderComparison(layers, screen) {
 }
 
 const PHASE_RENDERERS = {
-  intro: renderPortrait,
-  outro: renderPortrait,
+  intro: renderRival,
+  outro: renderRival,
   choosingShirt: renderShirtChoice,
   choosingStat: renderStatChoice,
   rivalCalling: renderRivalCall,

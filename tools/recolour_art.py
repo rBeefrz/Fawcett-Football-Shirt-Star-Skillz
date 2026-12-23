@@ -36,6 +36,9 @@ PURPLE_KIT = {"lightest": "#a070e0", "light": "#7048b0", "dark": YELLOW, "darkes
 SHORTS = {"lightest": PAPER, "light": "#f8c8a0", "dark": "#a8a8b8", "darkest": INK}
 RED_BOOTS = {"lightest": PAPER, "light": RED, "dark": "#a02020", "darkest": INK}
 
+TRADER_COAT = {"lightest": PAPER, "light": "#c88850", "dark": "#905030", "darkest": INK}
+TRADER_SHIRTS = {"lightest": YELLOW, "light": RED, "dark": BLUE, "darkest": INK}
+
 # Bounds are inclusive pixels in the game-sized image.
 Region = namedtuple("Region", "left top right bottom ramp")
 Artwork = namedtuple("Artwork", "source target size base_ramp regions")
@@ -59,6 +62,12 @@ ARTWORK = [
         Region(0, 12, 55, 23, FACE),
         Region(0, 34, 55, 42, SHORTS),
         Region(0, 43, 55, 55, RED_BOOTS),
+    ]),
+    Artwork("portrait-trader", "portraits/trader", (56, 56), TRADER_COAT, [
+        Region(0, 13, 55, 21, FACE),
+        Region(16, 30, 19, 34, FACE),
+        Region(43, 30, 48, 34, FACE),
+        Region(23, 32, 42, 38, TRADER_SHIRTS),
     ]),
 ]
 

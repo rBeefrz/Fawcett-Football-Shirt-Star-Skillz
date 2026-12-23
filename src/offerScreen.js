@@ -54,7 +54,7 @@ export class OfferScreen {
     game.progress.buy(copy);
     game.save();
     game.returnToTown();
-    game.say([isNew ? `${shirt.club} is in the Kit Bag! Press X to admire it.` : `Another ${shirt.club}! You can sell the spare from the Kit Bag.`]);
+    game.say([isNew ? `${shirt.name} is in the Kit Bag! Press X to admire it.` : `Another ${shirt.name}! You can sell the spare from the Kit Bag.`]);
   }
 
   #leave() {

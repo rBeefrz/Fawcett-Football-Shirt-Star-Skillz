@@ -2,7 +2,7 @@ import { drawText } from './font.js';
 import { KIT_BAG_COLUMNS } from './kitBagScreen.js';
 import { INK, PAPER, TEAL, YELLOW } from './palette.js';
 import { drawShirt } from './shirtArt.js';
-import { resaleValueOf, SHIRTS } from './shirts.js';
+import { COLLECTIONS, resaleValueOf } from './shirts.js';
 import { drawTextBox } from './textBox.js';
 
 const SCREEN = { width: 160, height: 144 };
@@ -19,9 +19,12 @@ function cellAt(index) {
   };
 }
 
-function drawHeader(context, progress) {
+function drawHeader(context, { page, collection: { title, shirts } }, progress) {
+  const ownedCount = shirts.filter(({ id }) => progress.owns(id)).length;
+  const previousPageHint = page > 0 ? '<' : ' ';
+  const nextPageHint = page < COLLECTIONS.length - 1 ? '>' : ' ';
   context.fillStyle = PAPER;
-  drawText(context, `KIT BAG ${progress.distinctShirtCount}/${SHIRTS.length}`, 4, 3);
+  drawText(context, `${previousPageHint}${title} ${ownedCount}/${shirts.length}${nextPageHint}`, 4, 3);
   drawText(context, `£${progress.pounds}`, 124, 3);
 }
 
@@ -48,19 +51,22 @@ function drawPreview({ pixels, sharp, shirtArtwork }, shirt, isOwned) {
 }
 
 function describeSelection(shirt, copies) {
-  if (copies.length === 0) return ['Not found yet.', 'Keep rummaging!', 'X: close'];
+  if (copies.length === 0) {
+    const hint = shirt.rarity === 'legendary' ? 'Look out for traders!' : 'Keep rummaging!';
+    return ['Not found yet.', hint, 'X: close'];
+  }
   const best = copies[copies.length - 1];
   const spareOption = copies.length > 1 ? `Z: sell 1 of ${copies.length}, £${resaleValueOf(copies[0])}` : 'X: close';
-  return [shirt.club, `${best.condition}, ${shirt.rarity}`, spareOption];
+  return [shirt.name, `${best.condition}, ${shirt.rarity}`, spareOption];
 }
 
-export function renderKitBag(layers, { cursor, selectedShirt, game: { progress } }) {
+export function renderKitBag(layers, screen) {
+  const { cursor, collection, selectedShirt, game: { progress } } = screen;
   layers.pixels.fillStyle = TEAL.dark;
   layers.pixels.fillRect(0, 0, SCREEN.width, SCREEN.height);
-  drawHeader(layers.pixels, progress);
-  SHIRTS.forEach((shirt, index) => {
-    const isOwned = progress.copiesOf(shirt.id).length > 0;
-    drawCell(layers, shirt, { ...cellAt(index), isSelected: index === cursor, isOwned });
+  drawHeader(layers.pixels, screen, progress);
+  collection.shirts.forEach((shirt, index) => {
+    drawCell(layers, shirt, { ...cellAt(index), isSelected: index === cursor, isOwned: progress.owns(shirt.id) });
   });
   const copies = progress.copiesOf(selectedShirt.id);
   drawPreview(layers, selectedShirt, copies.length > 0);

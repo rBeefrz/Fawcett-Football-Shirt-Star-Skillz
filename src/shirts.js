@@ -1,17 +1,38 @@
-export const SHIRTS = [
-  { id: 'liverpuddle', club: 'Liverpuddle FC', nickname: 'Liverpuddle', year: 1991, rarity: 'uncommon', prestige: 90, titles: 20, loudness: 55 },
-  { id: 'chelski', club: 'Chelski', nickname: 'Chelski', year: 1995, rarity: 'rare', prestige: 70, titles: 6, loudness: 99 },
-  { id: 'arsenull', club: 'Arsenull', nickname: 'Arsenull', year: 1988, rarity: 'common', prestige: 80, titles: 14, loudness: 50 },
-  { id: 'borechester-utd', club: 'Borechester Utd', nickname: 'Borechester', year: 1992, rarity: 'common', prestige: 95, titles: 21, loudness: 35 },
-  { id: 'tottering-hotspuds', club: 'Tottering Hotspuds', nickname: 'Hotspuds', year: 1984, rarity: 'common', prestige: 58, titles: 2, loudness: 30 },
-  { id: 'newcastle-brownies', club: 'Newcastle Brownies', nickname: 'Brownies', year: 1996, rarity: 'common', prestige: 52, titles: 7, loudness: 97 },
-  { id: 'real-madrizzle', club: 'Real Madrizzle', nickname: 'Madrizzle', year: 1998, rarity: 'uncommon', prestige: 97, titles: 36, loudness: 15 },
-  { id: 'barcelover', club: 'Barcelover', nickname: 'Barcelover', year: 1990, rarity: 'uncommon', prestige: 94, titles: 28, loudness: 80 },
-  { id: 'inter-mulan', club: 'Inter Mulan', nickname: 'Mulan', year: 1989, rarity: 'rare', prestige: 82, titles: 19, loudness: 65 },
-  { id: 'borussia-teeth', club: 'Borussia Teeth', nickname: 'Teeth', year: 1994, rarity: 'uncommon', prestige: 74, titles: 8, loudness: 95 },
+export const CLUB_SHIRTS = [
+  { id: 'liverpuddle', name: 'Liverpuddle FC', nickname: 'Liverpuddle', year: 1991, rarity: 'uncommon', prestige: 90, titles: 20, loudness: 55 },
+  { id: 'chelski', name: 'Chelski', nickname: 'Chelski', year: 1995, rarity: 'rare', prestige: 70, titles: 6, loudness: 99 },
+  { id: 'arsenull', name: 'Arsenull', nickname: 'Arsenull', year: 1988, rarity: 'common', prestige: 80, titles: 14, loudness: 50 },
+  { id: 'borechester-utd', name: 'Borechester Utd', nickname: 'Borechester', year: 1992, rarity: 'common', prestige: 95, titles: 21, loudness: 35 },
+  { id: 'tottering-hotspuds', name: 'Tottering Hotspuds', nickname: 'Hotspuds', year: 1984, rarity: 'common', prestige: 58, titles: 2, loudness: 30 },
+  { id: 'newcastle-brownies', name: 'Newcastle Brownies', nickname: 'Brownies', year: 1996, rarity: 'common', prestige: 52, titles: 7, loudness: 97 },
+  { id: 'real-madrizzle', name: 'Real Madrizzle', nickname: 'Madrizzle', year: 1998, rarity: 'uncommon', prestige: 97, titles: 36, loudness: 15 },
+  { id: 'barcelover', name: 'Barcelover', nickname: 'Barcelover', year: 1990, rarity: 'uncommon', prestige: 94, titles: 28, loudness: 80 },
+  { id: 'inter-mulan', name: 'Inter Mulan', nickname: 'Mulan', year: 1989, rarity: 'rare', prestige: 82, titles: 19, loudness: 65 },
+  { id: 'borussia-teeth', name: 'Borussia Teeth', nickname: 'Teeth', year: 1994, rarity: 'uncommon', prestige: 74, titles: 8, loudness: 95 },
 ];
 
+/** Only street traders have these. Titles are World Cups won up to and including that year. */
+export const WORLD_CUP_SHIRTS = [
+  { id: 'uruguay-1950', name: 'Uruguay 1950', nickname: 'Uruguay', year: 1950, rarity: 'legendary', prestige: 95, titles: 2, loudness: 10, tale: 'They said nobody could win in that stadium. This lot did.' },
+  { id: 'england-1966', name: 'England 1966', nickname: 'England', year: 1966, rarity: 'legendary', prestige: 96, titles: 1, loudness: 5, tale: 'They thought it was all over. It was, too.' },
+  { id: 'brazil-1970', name: 'Brazil 1970', nickname: 'Brazil', year: 1970, rarity: 'legendary', prestige: 100, titles: 3, loudness: 60, tale: 'The most beautiful football ever played, and it wore this.' },
+  { id: 'italy-1982', name: 'Italy 1982', nickname: 'Italy', year: 1982, rarity: 'legendary', prestige: 94, titles: 3, loudness: 30, tale: 'Three draws to start. World champions to finish.' },
+  { id: 'argentina-1986', name: 'Argentina 1986', nickname: 'Argentina', year: 1986, rarity: 'legendary', prestige: 99, titles: 2, loudness: 55, tale: 'Eleven touches, half a team beaten, one goal. In this.' },
+  { id: 'west-germany-1990', name: 'West Germany 1990', nickname: 'W. Germany', year: 1990, rarity: 'legendary', prestige: 97, titles: 3, loudness: 88, tale: 'Best zigzag in history. I will not be taking questions.' },
+  { id: 'france-1998', name: 'France 1998', nickname: 'France', year: 1998, rarity: 'legendary', prestige: 93, titles: 1, loudness: 50, tale: 'Two headers in the final, and a million people in Paris.' },
+  { id: 'spain-2010', name: 'Spain 2010', nickname: 'Spain', year: 2010, rarity: 'legendary', prestige: 92, titles: 1, loudness: 45, tale: 'Pass, pass, pass, pass. Then, in extra time, a goal.' },
+];
+
+export const COLLECTIONS = [
+  { title: 'CLUBS', shirts: CLUB_SHIRTS },
+  { title: 'WORLD CUP', shirts: WORLD_CUP_SHIRTS },
+];
+
+export const SHIRTS = [...CLUB_SHIRTS, ...WORLD_CUP_SHIRTS];
+
+/** Likelihood is the chance of turning up in a rummage. */
 export const RARITIES = {
+  legendary: { likelihood: 0, basePrice: 50, points: 100 },
   common: { likelihood: 60, basePrice: 4, points: 30 },
   uncommon: { likelihood: 28, basePrice: 6, points: 60 },
   rare: { likelihood: 12, basePrice: 10, points: 90 },

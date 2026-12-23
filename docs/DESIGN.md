@@ -29,6 +29,13 @@ A football shirt hunting RPG in the style of Pokemon Red, Blue and Yellow.
 - **Hidden shirts:** a rival's shirt is a mystery until its first round.
 - **Stakes:** money only. The player never loses a shirt.
 
+## Street traders
+
+- **Visits:** a trader turns up in a random spot every one to three minutes, stays three minutes, then vanishes.
+- **Trades:** they offer one missing World Cup shirt in return for club shirts. They never take money.
+- **What they take:** the game suggests spares and the least valuable matches first, and the player confirms.
+- **World Cup shirts** are Legendary: huge Prestige and mostly huge Vintage, but few Titles, so they can still be beaten.
+
 ## Where shirts come from
 
 | Source | Shirts |
@@ -43,5 +50,5 @@ A football shirt hunting RPG in the style of Pokemon Red, Blue and Yellow.
 1. Done: Nutmeg Town, with walking, talking and one charity shop to enter
 2. Done: finding shirts, with rummaging, money and the Kit Bag
 3. Done: Shirt Showdowns, with Tarquin as the first rival collector
-4. Street traders
+4. Done: street traders and the World Cup collection
 5. More towns, markets, car boots and the first stadium

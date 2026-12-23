@@ -6,7 +6,7 @@ import { MAPS } from '../src/maps.js';
 import { REVEAL_MS } from '../src/offerScreen.js';
 import { Progress, RESTOCK_MS, STARTING_POUNDS } from '../src/progress.js';
 import { pickWeighted, rummage } from '../src/rummage.js';
-import { artworkPathOf, CONDITIONS, priceOf, resaleValueOf, SHIRTS } from '../src/shirts.js';
+import { artworkPathOf, CLUB_SHIRTS, CONDITIONS, priceOf, resaleValueOf, SHIRTS } from '../src/shirts.js';
 import { loadProgress, saveProgress } from '../src/storage.js';
 
 const FACING_A_RAIL = { mapId: 'charityShop', x: 1, y: 2, facing: 'up' };
@@ -124,13 +124,13 @@ test('weighted picks follow their likelihoods', () => {
   assert.equal(pickWeighted(table, () => 0.76), 'seldom');
 });
 
-test('every shirt can be found', () => {
+test('rummaging finds every club shirt and nothing else', () => {
   const found = new Set();
   for (let attempt = 0; attempt < 5000; attempt++) {
     const outcome = rummage(Math.random);
     if (outcome.kind === 'shirt') found.add(outcome.copy.shirtId);
   }
-  assert.equal(found.size, SHIRTS.length);
+  assert.deepEqual([...found].sort(), CLUB_SHIRTS.map(({ id }) => id).sort());
 });
 
 test('every shirt has artwork', () => {

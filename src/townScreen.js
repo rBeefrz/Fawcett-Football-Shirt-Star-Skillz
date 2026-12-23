@@ -5,6 +5,8 @@ import { Player } from './player.js';
 import { rivalWithId, SHIRTS_PER_SHOWDOWN } from './rivals.js';
 import { rummage } from './rummage.js';
 import { ShowdownScreen } from './showdownScreen.js';
+import { TradeScreen } from './tradeScreen.js';
+import { StreetTrader } from './streetTrader.js';
 import { World } from './world.js';
 
 export class TownScreen {
@@ -26,9 +28,11 @@ export class TownScreen {
     );
     this.world = this.worlds[start.mapId];
     this.player = new Player(start);
+    this.trader = new StreetTrader(this.worlds.nutmegTown, game);
   }
 
   update(elapsedMs, heldDirections) {
+    this.trader.update(this.player);
     if (this.player.isWalking) this.#continueWalking(elapsedMs);
     if (!this.player.isWalking && heldDirections.length > 0) {
       this.player.tryStep(heldDirections[0], this.world);
@@ -66,7 +70,8 @@ export class TownScreen {
 
   #talkTo(person) {
     person.facing = DIRECTIONS[this.player.facing].opposite;
-    if (person.rivalId) this.#challenge(rivalWithId(person.rivalId));
+    if (person === this.trader.person) this.game.show(new TradeScreen(this.game, this.trader));
+    else if (person.rivalId) this.#challenge(rivalWithId(person.rivalId));
     else this.game.say(person.speech);
   }
 

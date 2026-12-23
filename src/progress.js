@@ -35,6 +35,15 @@ export class Progress {
     this.copies.push(copy);
   }
 
+  owns(shirtId) {
+    return this.copies.some((copy) => copy.shirtId === shirtId);
+  }
+
+  trade(copiesGiven, copyReceived) {
+    if (!copiesGiven.every((copy) => this.copies.includes(copy))) throw new Error('Cannot trade shirts not owned');
+    this.copies = [...this.copies.filter((copy) => !copiesGiven.includes(copy)), copyReceived];
+  }
+
   hasSpare(shirtId) {
     return this.copiesOf(shirtId).length > 1;
   }
