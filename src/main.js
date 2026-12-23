@@ -3,6 +3,7 @@ import { Game } from './game.js';
 import { Keyboard } from './input.js';
 import { MAPS, START } from './maps.js';
 import { render } from './renderer.js';
+import { loadPortraits } from './rivals.js';
 import { loadShirtArtwork } from './shirtArt.js';
 import { loadProgress, saveProgress } from './storage.js';
 
@@ -16,6 +17,7 @@ function createLayers() {
     sharp: sharp.getContext('2d'),
     shirtArtwork: loadShirtArtwork(),
     buildingArtwork: loadBuildingArtwork(),
+    portraits: loadPortraits(),
   };
   layers.sharp.scale(sharp.width / pixels.width, sharp.height / pixels.height);
   layers.sharp.imageSmoothingQuality = 'high';

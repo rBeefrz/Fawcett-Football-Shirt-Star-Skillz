@@ -1,27 +1,27 @@
 export const SHIRTS = [
-  { id: 'liverpuddle', club: 'Liverpuddle FC', era: 'Early 90s', type: 'Retro', rarity: 'uncommon' },
-  { id: 'chelski', club: 'Chelski', era: 'Mid 90s', type: 'Flashy', rarity: 'rare' },
-  { id: 'arsenull', club: 'Arsenull', era: 'Late 80s', type: 'Retro', rarity: 'common' },
-  { id: 'borechester-utd', club: 'Borechester Utd', era: 'Early 90s', type: 'Retro', rarity: 'common' },
-  { id: 'tottering-hotspuds', club: 'Tottering Hotspuds', era: '80s', type: 'Classy', rarity: 'common' },
-  { id: 'newcastle-brownies', club: 'Newcastle Brownies', era: 'Mid 90s', type: 'Stripes', rarity: 'common' },
-  { id: 'real-madrizzle', club: 'Real Madrizzle', era: 'Late 90s', type: 'Classy', rarity: 'uncommon' },
-  { id: 'barcelover', club: 'Barcelover', era: 'Early 90s', type: 'Stripes', rarity: 'uncommon' },
-  { id: 'inter-mulan', club: 'Inter Mulan', era: 'Late 80s', type: 'Stripes', rarity: 'rare' },
-  { id: 'borussia-teeth', club: 'Borussia Teeth', era: 'Mid 90s', type: 'Flashy', rarity: 'uncommon' },
+  { id: 'liverpuddle', club: 'Liverpuddle FC', nickname: 'Liverpuddle', year: 1991, rarity: 'uncommon', prestige: 90, titles: 20, loudness: 55 },
+  { id: 'chelski', club: 'Chelski', nickname: 'Chelski', year: 1995, rarity: 'rare', prestige: 70, titles: 6, loudness: 99 },
+  { id: 'arsenull', club: 'Arsenull', nickname: 'Arsenull', year: 1988, rarity: 'common', prestige: 80, titles: 14, loudness: 50 },
+  { id: 'borechester-utd', club: 'Borechester Utd', nickname: 'Borechester', year: 1992, rarity: 'common', prestige: 95, titles: 21, loudness: 35 },
+  { id: 'tottering-hotspuds', club: 'Tottering Hotspuds', nickname: 'Hotspuds', year: 1984, rarity: 'common', prestige: 58, titles: 2, loudness: 30 },
+  { id: 'newcastle-brownies', club: 'Newcastle Brownies', nickname: 'Brownies', year: 1996, rarity: 'common', prestige: 52, titles: 7, loudness: 97 },
+  { id: 'real-madrizzle', club: 'Real Madrizzle', nickname: 'Madrizzle', year: 1998, rarity: 'uncommon', prestige: 97, titles: 36, loudness: 15 },
+  { id: 'barcelover', club: 'Barcelover', nickname: 'Barcelover', year: 1990, rarity: 'uncommon', prestige: 94, titles: 28, loudness: 80 },
+  { id: 'inter-mulan', club: 'Inter Mulan', nickname: 'Mulan', year: 1989, rarity: 'rare', prestige: 82, titles: 19, loudness: 65 },
+  { id: 'borussia-teeth', club: 'Borussia Teeth', nickname: 'Teeth', year: 1994, rarity: 'uncommon', prestige: 74, titles: 8, loudness: 95 },
 ];
 
 export const RARITIES = {
-  common: { likelihood: 60, basePrice: 4 },
-  uncommon: { likelihood: 28, basePrice: 6 },
-  rare: { likelihood: 12, basePrice: 10 },
+  common: { likelihood: 60, basePrice: 4, points: 30 },
+  uncommon: { likelihood: 28, basePrice: 6, points: 60 },
+  rare: { likelihood: 12, basePrice: 10, points: 90 },
 };
 
 export const CONDITIONS = {
-  'Curry stain': { likelihood: 25, priceMultiplier: 0.5 },
-  Bobbled: { likelihood: 35, priceMultiplier: 0.75 },
-  Good: { likelihood: 30, priceMultiplier: 1 },
-  Mint: { likelihood: 10, priceMultiplier: 1.5 },
+  'Curry stain': { likelihood: 25, priceMultiplier: 0.5, points: 20 },
+  Bobbled: { likelihood: 35, priceMultiplier: 0.75, points: 45 },
+  Good: { likelihood: 30, priceMultiplier: 1, points: 70 },
+  Mint: { likelihood: 10, priceMultiplier: 1.5, points: 100 },
 };
 
 const RESALE_FRACTION = 0.5;

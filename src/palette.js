@@ -14,4 +14,5 @@ export const RED = '#e03838';
 export const BLUE = '#3868d8';
 export const YELLOW = '#f8d030';
 export const PINK = '#f880a8';
+export const PURPLE = '#7048b0';
 export const GREY = '#a8a8b8';

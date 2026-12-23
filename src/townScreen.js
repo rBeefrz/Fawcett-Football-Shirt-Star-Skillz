@@ -2,7 +2,9 @@ import { DIRECTIONS } from './directions.js';
 import { KitBagScreen } from './kitBagScreen.js';
 import { OfferScreen } from './offerScreen.js';
 import { Player } from './player.js';
+import { rivalWithId, SHIRTS_PER_SHOWDOWN } from './rivals.js';
 import { rummage } from './rummage.js';
+import { ShowdownScreen } from './showdownScreen.js';
 import { World } from './world.js';
 
 export class TownScreen {
@@ -64,7 +66,17 @@ export class TownScreen {
 
   #talkTo(person) {
     person.facing = DIRECTIONS[this.player.facing].opposite;
-    this.game.say(person.speech);
+    if (person.rivalId) this.#challenge(rivalWithId(person.rivalId));
+    else this.game.say(person.speech);
+  }
+
+  #challenge(rival) {
+    if (this.game.progress.distinctShirtCount < SHIRTS_PER_SHOWDOWN) {
+      this.game.say(rival.lines.tooFewShirts);
+      return;
+    }
+    this.game.show(new ShowdownScreen(this.game, rival));
+    this.game.say(rival.lines.challenge);
   }
 
   #searchRail(railId) {

@@ -5,7 +5,7 @@ A football shirt hunting RPG in the style of Pokemon Red, Blue and Yellow.
 ## Decisions
 
 - **Clubs** are parodies. **National teams** and their World Cup stars can be real.
-- **Battles** are turn-based, shirt against shirt, with types that beat each other.
+- **Battles** are Shirt Showdowns: players take turns calling a stat, and the higher number wins.
 - **Gyms** are eight stadiums, each with a boss collector and a badge.
 
 ## Art direction
@@ -15,10 +15,19 @@ A football shirt hunting RPG in the style of Pokemon Red, Blue and Yellow.
 
 ## Shirts
 
-- **Types:** Retro, Flashy, Stripes and Classy.
 - **Rarity:** common, uncommon or rare. It sets the base price and how often the shirt turns up.
-- **Condition:** curry stain, bobbled, good or mint. It changes the price, and later the strength in battle.
+- **Condition:** curry stain, bobbled, good or mint. It changes the price and the Condition stat.
 - **Money:** the player starts with £20. Spares sell for about half their price.
+
+## Shirt Showdowns
+
+- **Starting one:** talk to a rival while owning three different shirts. Each side uses three.
+- **Stats:** Prestige, Vintage, Titles, Rarity, Condition and Loudness. Titles and prestige are parody numbers.
+- **A round:** one side calls a stat and the higher number wins. The losing shirt is subbed off, and the winner stays on.
+- **Turns:** a coin toss decides who calls first, then the sides alternate. Nobody can call the stat that was just called.
+- **Ties:** the side that called the stat wins.
+- **Hidden shirts:** a rival's shirt is a mystery until its first round.
+- **Stakes:** money only. The player never loses a shirt.
 
 ## Where shirts come from
 
@@ -33,6 +42,6 @@ A football shirt hunting RPG in the style of Pokemon Red, Blue and Yellow.
 
 1. Done: Nutmeg Town, with walking, talking and one charity shop to enter
 2. Done: finding shirts, with rummaging, money and the Kit Bag
-3. Battles and rival collectors
+3. Done: Shirt Showdowns, with Tarquin as the first rival collector
 4. Street traders
 5. More towns, markets, car boots and the first stadium

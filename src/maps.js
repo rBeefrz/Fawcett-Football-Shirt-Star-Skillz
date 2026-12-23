@@ -56,6 +56,7 @@ export const MAPS = {
           "You can't buy those in any shop. You have to trade.",
         ],
       },
+      { x: 11, y: 14, facing: 'left', look: 'rival', rivalId: 'tarquin', speech: [] },
     ],
     notices: [
       { x: 11, y: 6, text: ['SECOND HALF CHARITY SHOP. Pre-loved shirts, extra time guaranteed.'] },

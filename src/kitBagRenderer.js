@@ -51,7 +51,7 @@ function describeSelection(shirt, copies) {
   if (copies.length === 0) return ['Not found yet.', 'Keep rummaging!', 'X: close'];
   const best = copies[copies.length - 1];
   const spareOption = copies.length > 1 ? `Z: sell 1 of ${copies.length}, £${resaleValueOf(copies[0])}` : 'X: close';
-  return [shirt.club, `${best.condition}, ${shirt.type}`, spareOption];
+  return [shirt.club, `${best.condition}, ${shirt.rarity}`, spareOption];
 }
 
 export function renderKitBag(layers, { cursor, selectedShirt, game: { progress } }) {

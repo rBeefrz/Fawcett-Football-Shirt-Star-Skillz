@@ -9,10 +9,11 @@ const byWorstCondition = (one, other) => (
 
 /** Everything about a playthrough that is worth saving. */
 export class Progress {
-  constructor({ pounds = STARTING_POUNDS, copies = [], railSearchTimes = {} } = {}) {
+  constructor({ pounds = STARTING_POUNDS, copies = [], railSearchTimes = {}, wins = {} } = {}) {
     this.pounds = pounds;
     this.copies = copies;
     this.railSearchTimes = railSearchTimes;
+    this.wins = wins;
   }
 
   /** Worst condition first. */
@@ -30,7 +31,7 @@ export class Progress {
 
   buy(copy) {
     if (this.poundsShortFor(copy) > 0) throw new Error(`Cannot afford ${copy.shirtId}`);
-    this.pounds -= priceOf(copy);
+    this.spend(priceOf(copy));
     this.copies.push(copy);
   }
 
@@ -47,6 +48,25 @@ export class Progress {
 
   earn(pounds) {
     this.pounds += pounds;
+  }
+
+  spend(pounds) {
+    if (pounds > this.pounds) throw new Error(`Cannot spend £${pounds} of £${this.pounds}`);
+    this.pounds -= pounds;
+  }
+
+  winsAgainst(rivalId) {
+    return this.wins[rivalId] ?? 0;
+  }
+
+  recordWin(rivalId) {
+    this.wins[rivalId] = this.winsAgainst(rivalId) + 1;
+  }
+
+  /** The best copy of each shirt owned. */
+  get bestCopies() {
+    const shirtIds = [...new Set(this.copies.map(({ shirtId }) => shirtId))];
+    return shirtIds.map((shirtId) => this.copiesOf(shirtId).pop());
   }
 
   isRailStocked(railId, now) {

@@ -1,6 +1,6 @@
-"""Turn four-shade green building art into full-colour game sprites.
+"""Turn four-shade green art into full-colour game sprites.
 
-Reads art/incoming/tile-<name>.png and writes assets/buildings/<name>.png at game size.
+Reads from art/incoming/ and writes to assets/ at game size.
 Colours match src/palette.js.
 """
 from collections import namedtuple
@@ -10,7 +10,7 @@ from PIL import Image
 
 PROJECT = Path(__file__).resolve().parent.parent
 RAW_FOLDER = PROJECT / "art" / "incoming"
-GAME_FOLDER = PROJECT / "assets" / "buildings"
+GAME_FOLDER = PROJECT / "assets"
 
 BACKGROUND = "background"
 SOURCE_SHADES = {
@@ -30,25 +30,37 @@ WINDOW_PANES = {"lightest": PAPER, "light": PAPER, "dark": "#3890e0", "darkest":
 
 BLANK_SIGN = {"lightest": PAPER, "light": PAPER, "dark": PAPER, "darkest": PAPER}
 
+HAIR = {"lightest": "#f8f0a0", "light": YELLOW, "dark": YELLOW, "darkest": "#805010"}
+FACE = {"lightest": "#f8c8a0", "light": "#d89070", "dark": "#a05840", "darkest": INK}
+PURPLE_KIT = {"lightest": "#a070e0", "light": "#7048b0", "dark": YELLOW, "darkest": INK}
+SHORTS = {"lightest": PAPER, "light": "#f8c8a0", "dark": "#a8a8b8", "darkest": INK}
+RED_BOOTS = {"lightest": PAPER, "light": RED, "dark": "#a02020", "darkest": INK}
+
 # Bounds are inclusive pixels in the game-sized image.
 Region = namedtuple("Region", "left top right bottom ramp")
-Building = namedtuple("Building", "size walls regions")
+Artwork = namedtuple("Artwork", "source target size base_ramp regions")
 
-BUILDINGS = {
-    "charity-shop-front": Building((96, 64), TEAL, [
+ARTWORK = [
+    Artwork("tile-charity-shop-front", "buildings/charity-shop-front", (96, 64), TEAL, [
         Region(0, 0, 95, 18, SLATE_ROOF),
         Region(17, 33, 40, 53, SHIRT_WINDOW),
         Region(47, 33, 61, 57, BLUE_DOOR),
         Region(16, 22, 78, 30, BLANK_SIGN),
     ]),
-    "player-home": Building((80, 64), PLASTER, [
+    Artwork("tile-player-home", "buildings/player-home", (80, 64), PLASTER, [
         Region(0, 0, 79, 32, BRICK_ROOF),
         Region(17, 37, 26, 45, WINDOW_PANES),
         Region(53, 37, 61, 45, WINDOW_PANES),
         Region(34, 36, 44, 50, RED_DOOR),
         Region(32, 51, 47, 55, STONE),
     ]),
-}
+    Artwork("portrait-rival", "portraits/rival", (56, 56), PURPLE_KIT, [
+        Region(0, 0, 55, 11, HAIR),
+        Region(0, 12, 55, 23, FACE),
+        Region(0, 34, 55, 42, SHORTS),
+        Region(0, 43, 55, 55, RED_BOOTS),
+    ]),
+]
 
 
 def parse_colour(colour):
@@ -61,22 +73,22 @@ def nearest_shade(pixel):
     return min(SOURCE_SHADES, key=distance)
 
 
-def ramp_at(building, x, y):
-    for region in building.regions:
+def ramp_at(artwork, x, y):
+    for region in artwork.regions:
         if region.left <= x <= region.right and region.top <= y <= region.bottom:
             return region.ramp
-    return building.walls
+    return artwork.base_ramp
 
 
-def recolour(raw, building):
-    width, height = building.size
-    sprite = Image.new("RGBA", building.size, (0, 0, 0, 0))
+def recolour(raw, artwork):
+    width, height = artwork.size
+    sprite = Image.new("RGBA", artwork.size, (0, 0, 0, 0))
     for y in range(height):
         for x in range(width):
             centre = (int((x + 0.5) * raw.width / width), int((y + 0.5) * raw.height / height))
             shade = nearest_shade(raw.getpixel(centre))
             if shade != BACKGROUND:
-                sprite.putpixel((x, y), parse_colour(ramp_at(building, x, y)[shade]) + (255,))
+                sprite.putpixel((x, y), parse_colour(ramp_at(artwork, x, y)[shade]) + (255,))
     return sprite
 
 
@@ -88,11 +100,12 @@ def stand_on_bottom_edge(sprite):
 
 
 def main():
-    GAME_FOLDER.mkdir(parents=True, exist_ok=True)
-    for name, building in BUILDINGS.items():
-        raw = Image.open(RAW_FOLDER / f"tile-{name}.png").convert("RGB")
-        stand_on_bottom_edge(recolour(raw, building)).save(GAME_FOLDER / f"{name}.png")
-        print(f"assets/buildings/{name}.png")
+    for artwork in ARTWORK:
+        raw = Image.open(RAW_FOLDER / f"{artwork.source}.png").convert("RGB")
+        game_path = GAME_FOLDER / f"{artwork.target}.png"
+        game_path.parent.mkdir(parents=True, exist_ok=True)
+        stand_on_bottom_edge(recolour(raw, artwork)).save(game_path)
+        print(game_path.relative_to(PROJECT))
 
 
 if __name__ == "__main__":

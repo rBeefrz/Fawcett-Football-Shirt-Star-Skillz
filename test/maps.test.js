@@ -5,6 +5,7 @@ import { BUILDINGS } from '../src/buildings.js';
 import { CHARACTERS_PER_LINE, wrapText } from '../src/dialogue.js';
 import { hasGlyphFor } from '../src/font.js';
 import { MAPS, START } from '../src/maps.js';
+import { drawCharacter } from '../src/sprites.js';
 import { drawTile } from '../src/tiles.js';
 import { World } from '../src/world.js';
 
@@ -17,6 +18,10 @@ for (const [mapId, map] of Object.entries(MAPS)) {
 
   test(`${mapId} only uses tiles that can be drawn`, () => {
     for (const tile of map.rows.join('')) drawTile(blankContext, tile, 0, 0);
+  });
+
+  test(`${mapId} people can be drawn`, () => {
+    for (const person of map.people) drawCharacter(blankContext, person, 0, 0);
   });
 
   test(`${mapId} warps arrive on walkable tiles`, () => {

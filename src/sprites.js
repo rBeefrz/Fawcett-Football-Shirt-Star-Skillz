@@ -1,4 +1,4 @@
-import { BLUE, GRASS, GREY, INK, PAPER, PINK, RED, SKIN, WOOD, YELLOW } from './palette.js';
+import { BLUE, GRASS, GREY, INK, PAPER, PINK, PURPLE, RED, SKIN, WOOD, YELLOW } from './palette.js';
 import { TILE_SIZE } from './tiles.js';
 
 const mirrorRow = (row) => [...row].reverse().join('');
@@ -28,6 +28,7 @@ const LOOKS = {
   player: { o: INK, h: RED, s: SKIN, k: BLUE, l: PAPER },
   elder: { o: INK, h: GREY, s: SKIN, k: GRASS.dark, l: WOOD.dark },
   kid: { o: INK, h: WOOD.dark, s: SKIN, k: YELLOW, l: BLUE },
+  rival: { o: INK, h: YELLOW, s: SKIN, k: PURPLE, l: PAPER },
   shopkeeper: { o: INK, h: WOOD.light, s: SKIN, k: PINK, l: GREY },
 };
 
