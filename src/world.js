@@ -1,0 +1,52 @@
+import { neighbourOf } from './directions.js';
+
+const WALKABLE_TILES = new Set(['.', ',', 'f', 'p', '_', 'm']);
+const COUNTER_TILE = 'c';
+
+const isAt = (position) => (thing) => thing.x === position.x && thing.y === position.y;
+
+export class World {
+  constructor({ rows, people, notices, warps }) {
+    this.rows = rows;
+    this.width = rows[0].length;
+    this.height = rows.length;
+    this.people = people.map((person) => ({ ...person }));
+    this.notices = notices;
+    this.warps = warps;
+  }
+
+  contains({ x, y }) {
+    return x >= 0 && y >= 0 && x < this.width && y < this.height;
+  }
+
+  tileAt(position) {
+    if (!this.contains(position)) {
+      throw new RangeError(`No tile at (${position.x}, ${position.y})`);
+    }
+    return this.rows[position.y][position.x];
+  }
+
+  isWalkable(position) {
+    if (!this.contains(position) || this.people.some(isAt(position))) return false;
+    return WALKABLE_TILES.has(this.tileAt(position)) || this.warps.some(isAt(position));
+  }
+
+  warpsAt(position) {
+    return this.warps.filter(isAt(position));
+  }
+
+  peopleAt(position) {
+    return this.people.filter(isAt(position));
+  }
+
+  noticesAt(position) {
+    return this.notices.filter(isAt(position));
+  }
+
+  /** Conversations reach across shop counters. */
+  interactionTarget(position, facing) {
+    const adjacent = neighbourOf(position, facing);
+    const facesCounter = this.contains(adjacent) && this.tileAt(adjacent) === COUNTER_TILE;
+    return facesCounter ? neighbourOf(adjacent, facing) : adjacent;
+  }
+}

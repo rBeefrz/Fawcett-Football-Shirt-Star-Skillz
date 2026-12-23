@@ -6,3 +6,7 @@ dist/
 .DS_Store
 .vscode/
 .idea/
+
+# Raw generated art; only the processed versions are committed
+art/incoming/*
+!art/incoming/.gitkeep

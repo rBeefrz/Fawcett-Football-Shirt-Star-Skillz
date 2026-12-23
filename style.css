@@ -1,0 +1,20 @@
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  background: #1c1f24;
+  color: #c8ccd2;
+  font: 14px/1.4 monospace;
+  text-align: center;
+}
+
+canvas {
+  width: min(96vw, calc(80vh * 160 / 144), 800px);
+  image-rendering: pixelated;
+  border: 8px solid #3a3f47;
+  border-radius: 8px;
+}
