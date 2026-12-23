@@ -23,11 +23,11 @@ function drawFadingFlash(context, revealProgress) {
   context.restore();
 }
 
-function drawArrivingShirt({ sharp, artwork }, shirt, revealProgress) {
+function drawArrivingShirt({ sharp, shirtArtwork }, shirt, revealProgress) {
   const size = SHIRT_SIZE * (SMALLEST_REVEAL_SCALE + (1 - SMALLEST_REVEAL_SCALE) * revealProgress);
   sharp.save();
   sharp.globalAlpha = revealProgress;
-  drawShirt(sharp, artwork, shirt, { left: (STAGE.width - size) / 2, top: (STAGE.height - size) / 2, size });
+  drawShirt(sharp, shirtArtwork, shirt, { left: (STAGE.width - size) / 2, top: (STAGE.height - size) / 2, size });
   sharp.restore();
 }
 

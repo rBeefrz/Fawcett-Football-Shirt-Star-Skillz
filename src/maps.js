@@ -1,12 +1,13 @@
+/** Tiles marked B are covered by the map's buildings. */
 const TOWN_ROWS = [
   'TTTTTTTTTTTTTTTTTTTT',
   'T..................T',
-  'T..RRRRR....RRRRRR.T',
-  'T..RRRRR....RRRRRR.T',
-  'T..WOWOW....WOWWOW.T',
-  'T..WWDWW....WWDWWW.T',
-  'T....,..f..s..,....T',
-  'T....,,,,,,,,,,....T',
+  'T..BBBBB....BBBBBB.T',
+  'T..BBBBB....BBBBBB.T',
+  'T..BBBBB....BBBBBB.T',
+  'T..BBBBB....BBBBBB.T',
+  'T....,..f..s...,...T',
+  'T....,,,,,,,,,,,...T',
   'T.f......,,.....f..T',
   'T........,,........T',
   'T..~~~~..,,.npppp..T',
@@ -36,6 +37,10 @@ export const START = { mapId: 'nutmegTown', x: 5, y: 6, facing: 'down' };
 export const MAPS = {
   nutmegTown: {
     rows: TOWN_ROWS,
+    buildings: [
+      { name: 'home', x: 3, y: 2 },
+      { name: 'charityShop', x: 12, y: 2 },
+    ],
     people: [
       {
         x: 8, y: 9, facing: 'right', look: 'elder',
@@ -60,11 +65,12 @@ export const MAPS = {
       { x: 10, y: 17, text: ['ROAD CLOSED. Pitch inspection in progress.'] },
     ],
     warps: [
-      { x: 14, y: 5, destination: { mapId: 'charityShop', x: 4, y: 7, facing: 'up' } },
+      { x: 15, y: 5, destination: { mapId: 'charityShop', x: 4, y: 7, facing: 'up' } },
     ],
   },
   charityShop: {
     rows: CHARITY_SHOP_ROWS,
+    buildings: [],
     people: [
       {
         x: 7, y: 2, facing: 'down', look: 'shopkeeper',
@@ -77,7 +83,7 @@ export const MAPS = {
     ],
     notices: [],
     warps: [
-      { x: 4, y: 8, destination: { mapId: 'nutmegTown', x: 14, y: 6, facing: 'down' } },
+      { x: 4, y: 8, destination: { mapId: 'nutmegTown', x: 15, y: 6, facing: 'down' } },
     ],
   },
 };

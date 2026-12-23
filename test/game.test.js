@@ -38,11 +38,11 @@ test('people block the player', () => {
 
 test('the player can walk from home into the charity shop and back out', () => {
   const game = gameAt({});
-  walk(game, 'down', ...Array(9).fill('right'), 'up', 'up');
+  walk(game, 'down', ...Array(10).fill('right'), 'up', 'up');
   assert.equal(game.town.world, game.town.worlds.charityShop);
   walk(game, 'down');
   assert.equal(game.town.world, game.town.worlds.nutmegTown);
-  assert.deepEqual(positionOf(game), { x: 14, y: 6 });
+  assert.deepEqual(positionOf(game), { x: 15, y: 6 });
 });
 
 test('talking turns the person around and pauses walking', () => {

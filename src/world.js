@@ -7,11 +7,12 @@ const SHIRT_RAIL_TILE = 'h';
 const isAt = (position) => (thing) => thing.x === position.x && thing.y === position.y;
 
 export class World {
-  constructor(id, { rows, people, notices, warps }) {
+  constructor(id, { rows, buildings, people, notices, warps }) {
     this.id = id;
     this.rows = rows;
     this.width = rows[0].length;
     this.height = rows.length;
+    this.buildings = buildings;
     this.people = people.map((person) => ({ ...person }));
     this.notices = notices;
     this.warps = warps;

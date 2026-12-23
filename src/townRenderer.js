@@ -1,3 +1,4 @@
+import { drawBuilding } from './buildings.js';
 import { drawCharacter } from './sprites.js';
 import { drawTile, TILE_SIZE } from './tiles.js';
 
@@ -23,6 +24,12 @@ function drawWorld(context, world, camera) {
   });
 }
 
+function drawBuildings(context, artwork, buildings, camera) {
+  for (const { name, x, y } of buildings) {
+    drawBuilding(context, artwork, name, { left: x * TILE_SIZE - camera.left, top: y * TILE_SIZE - camera.top });
+  }
+}
+
 function drawPeople(context, people, camera) {
   for (const person of people) {
     drawCharacter(context, person, person.x * TILE_SIZE - camera.left, person.y * TILE_SIZE - camera.top);
@@ -41,9 +48,10 @@ function drawPlayer(context, player, camera) {
   drawCharacter(context, { look: 'player', facing: player.facing }, left, top);
 }
 
-export function renderTown({ pixels }, { world, player }) {
+export function renderTown({ pixels, buildingArtwork }, { world, player }) {
   const camera = cameraFor(world, player.visiblePosition);
   drawWorld(pixels, world, camera);
+  drawBuildings(pixels, buildingArtwork, world.buildings, camera);
   drawPeople(pixels, world.people, camera);
   drawPlayer(pixels, player, camera);
 }

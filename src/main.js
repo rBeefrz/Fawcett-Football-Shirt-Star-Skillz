@@ -1,3 +1,4 @@
+import { loadBuildingArtwork } from './buildings.js';
 import { Game } from './game.js';
 import { Keyboard } from './input.js';
 import { MAPS, START } from './maps.js';
@@ -10,7 +11,12 @@ const LONGEST_FRAME_MS = 100;
 function createLayers() {
   const pixels = document.getElementById('pixel-layer');
   const sharp = document.getElementById('sharp-layer');
-  const layers = { pixels: pixels.getContext('2d'), sharp: sharp.getContext('2d'), artwork: loadShirtArtwork() };
+  const layers = {
+    pixels: pixels.getContext('2d'),
+    sharp: sharp.getContext('2d'),
+    shirtArtwork: loadShirtArtwork(),
+    buildingArtwork: loadBuildingArtwork(),
+  };
   layers.sharp.scale(sharp.width / pixels.width, sharp.height / pixels.height);
   layers.sharp.imageSmoothingQuality = 'high';
   return layers;

@@ -7,7 +7,7 @@ const SCREEN_RENDERERS = { town: renderTown, offer: renderOffer, kitBag: renderK
 
 /**
  * Both layers share the 160x144 coordinate system.
- * @param layers `pixels` for chunky pixel art, `sharp` for high-detail shirts above it, and shirt `artwork`
+ * @param layers `pixels` for chunky pixel art, `sharp` for high-detail shirts above it, plus their loaded artwork
  */
 export function render(layers, { screen, dialogue }) {
   layers.sharp.clearRect(0, 0, layers.sharp.canvas.width, layers.sharp.canvas.height);

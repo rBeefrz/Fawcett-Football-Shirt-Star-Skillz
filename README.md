@@ -18,5 +18,5 @@ Progress is saved in your browser.
 
 `npm test` runs the tests (Node 22). Towns and dialogue live in `src/maps.js`, and shirts in
 `src/shirts.js`. New shirt art goes in `art/incoming/`, then `python3 tools/cut_out_shirts.py` (needs Pillow)
-makes the game version.
+makes the game version. Buildings work the same way with `python3 tools/recolour_buildings.py`.
 See [docs/DESIGN.md](docs/DESIGN.md) for the design and roadmap.

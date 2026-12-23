@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict';
+import { existsSync } from 'node:fs';
 import { test } from 'node:test';
+import { BUILDINGS } from '../src/buildings.js';
 import { CHARACTERS_PER_LINE, wrapText } from '../src/dialogue.js';
 import { hasGlyphFor } from '../src/font.js';
 import { MAPS, START } from '../src/maps.js';
@@ -23,6 +25,15 @@ for (const [mapId, map] of Object.entries(MAPS)) {
     }
   });
 
+  test(`${mapId} buildings cover exactly the tiles reserved for them`, () => {
+    const covered = map.buildings.flatMap(({ name, x, y }) => {
+      const { width, height } = BUILDINGS[name];
+      return Array.from({ length: width * height }, (_, index) => `${x + (index % width)},${y + Math.floor(index / width)}`);
+    });
+    const reserved = map.rows.flatMap((row, y) => [...row].flatMap((tile, x) => (tile === 'B' ? [`${x},${y}`] : [])));
+    assert.deepEqual(covered.sort(), reserved.sort());
+  });
+
   test(`${mapId} text fits the dialogue box and font`, () => {
     const passages = [...map.people.flatMap((p) => p.speech), ...map.notices.flatMap((n) => n.text)];
     for (const line of passages.flatMap(wrapText)) {
@@ -34,4 +45,10 @@ for (const [mapId, map] of Object.entries(MAPS)) {
 
 test('the game starts on a walkable tile', () => {
   assert.ok(new World(START.mapId, MAPS[START.mapId]).isWalkable(START));
+});
+
+test('every building has artwork', () => {
+  for (const { path } of Object.values(BUILDINGS)) {
+    assert.ok(existsSync(new URL(`../${path}`, import.meta.url)), path);
+  }
 });

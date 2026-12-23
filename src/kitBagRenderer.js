@@ -25,22 +25,22 @@ function drawHeader(context, progress) {
   drawText(context, `£${progress.pounds}`, 124, 3);
 }
 
-function drawCell({ pixels, sharp, artwork }, shirt, { left, top, isSelected, isOwned }) {
+function drawCell({ pixels, sharp, shirtArtwork }, shirt, { left, top, isSelected, isOwned }) {
   pixels.fillStyle = isSelected ? YELLOW : TEAL.light;
   pixels.fillRect(left, top, CELL.width - CELL_GAP, CELL.height - CELL_GAP);
   if (isOwned) {
-    drawShirt(sharp, artwork, shirt, { left: left + (CELL.width - CELL_SHIRT_SIZE) / 2, top: top + 0.5, size: CELL_SHIRT_SIZE });
+    drawShirt(sharp, shirtArtwork, shirt, { left: left + (CELL.width - CELL_SHIRT_SIZE) / 2, top: top + 0.5, size: CELL_SHIRT_SIZE });
     return;
   }
   pixels.fillStyle = INK;
   drawText(pixels, '?', left + 12, top + 5);
 }
 
-function drawPreview({ pixels, sharp, artwork }, shirt, isOwned) {
+function drawPreview({ pixels, sharp, shirtArtwork }, shirt, isOwned) {
   pixels.fillStyle = TEAL.lightest;
   pixels.fillRect(PREVIEW.left, PREVIEW.top, PREVIEW.size, PREVIEW.size);
   if (isOwned) {
-    drawShirt(sharp, artwork, shirt, PREVIEW);
+    drawShirt(sharp, shirtArtwork, shirt, PREVIEW);
     return;
   }
   pixels.fillStyle = TEAL.dark;
