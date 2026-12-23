@@ -3,7 +3,7 @@ import { drawImageOnceLoaded, loadImages } from './images.js';
 import { INK } from './palette.js';
 import { TILE_SIZE } from './tiles.js';
 
-/** Sizes are in tiles. A sign's position is in pixels from the building's top left. */
+/** Anything drawn over several tiles. A `sourceName` makes it a place to rummage. Sizes are in tiles. A sign's position is in pixels from the building's top left. */
 export const BUILDINGS = {
   home: { path: 'assets/buildings/player-home.png', width: 5, height: 4, signs: [] },
   charityShop: {
@@ -12,6 +12,14 @@ export const BUILDINGS = {
     height: 4,
     signs: [{ text: '2ND HALF', left: 24, top: 28 }],
   },
+  sportsShop: {
+    path: 'assets/buildings/sports-shop-front.png',
+    width: 6,
+    height: 4,
+    signs: [{ text: 'SPORT-ISH', left: 20, top: 28 }],
+  },
+  carBoot: { path: 'assets/buildings/car-boot.png', width: 2, height: 2, signs: [], sourceName: 'carBoot' },
+  marketStall: { path: 'assets/buildings/market-stall.png', width: 3, height: 2, signs: [], sourceName: 'marketStall' },
 };
 
 export function loadBuildingArtwork() {

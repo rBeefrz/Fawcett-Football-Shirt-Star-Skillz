@@ -1,10 +1,13 @@
 import { drawBuilding } from './buildings.js';
+import { drawShirt } from './shirtArt.js';
+import { shirtWithId } from './shirts.js';
 import { drawCharacter } from './sprites.js';
 import { drawTile, TILE_SIZE } from './tiles.js';
 
 const VIEW = { width: 160, height: 144 };
 const WALKING_BOB_PIXELS = 1;
 const BOBS_PER_TILE = 2;
+const DISPLAY_LIFT = 4;
 
 const clamp = (value, minimum, maximum) => Math.max(minimum, Math.min(value, maximum));
 
@@ -30,6 +33,14 @@ function drawBuildings(context, artwork, buildings, camera) {
   }
 }
 
+function drawDisplays({ sharp, shirtArtwork }, displays, camera) {
+  for (const { x, y, shirtId } of displays) {
+    drawShirt(sharp, shirtArtwork, shirtWithId(shirtId), {
+      left: x * TILE_SIZE - camera.left, top: y * TILE_SIZE - camera.top - DISPLAY_LIFT, size: TILE_SIZE,
+    });
+  }
+}
+
 function drawPeople(context, people, camera) {
   for (const person of people) {
     drawCharacter(context, person, person.x * TILE_SIZE - camera.left, person.y * TILE_SIZE - camera.top);
@@ -48,10 +59,12 @@ function drawPlayer(context, player, camera) {
   drawCharacter(context, { look: 'player', facing: player.facing }, left, top);
 }
 
-export function renderTown({ pixels, buildingArtwork }, { world, player }) {
+export function renderTown(layers, { world, player }) {
+  const { pixels, buildingArtwork } = layers;
   const camera = cameraFor(world, player.visiblePosition);
   drawWorld(pixels, world, camera);
   drawBuildings(pixels, buildingArtwork, world.buildings, camera);
+  drawDisplays(layers, world.displays, camera);
   drawPeople(pixels, world.people, camera);
   drawPlayer(pixels, player, camera);
 }

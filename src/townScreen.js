@@ -4,7 +4,9 @@ import { OfferScreen } from './offerScreen.js';
 import { Player } from './player.js';
 import { rivalWithId, SHIRTS_PER_SHOWDOWN } from './rivals.js';
 import { rummage } from './rummage.js';
+import { priceOf } from './shirts.js';
 import { ShowdownScreen } from './showdownScreen.js';
+import { SOURCES } from './sources.js';
 import { TradeScreen } from './tradeScreen.js';
 import { StreetTrader } from './streetTrader.js';
 import { World } from './world.js';
@@ -13,7 +15,7 @@ export class TownScreen {
   kind = 'town';
 
   #reactions = {
-    shirt: ({ copy }) => this.game.show(new OfferScreen(this.game, copy)),
+    shirt: ({ offer }) => this.game.show(new OfferScreen(this.game, offer)),
     junk: ({ description }) => this.game.say([description]),
     coins: ({ pounds }) => {
       this.game.progress.earn(pounds);
@@ -65,7 +67,8 @@ export class TownScreen {
     const target = this.world.interactionTarget(this.player, this.player.facing);
     for (const person of this.world.peopleAt(target)) this.#talkTo(person);
     for (const notice of this.world.noticesAt(target)) this.game.say(notice.text);
-    if (this.world.isShirtRail(target)) this.#searchRail(this.world.idOf(target));
+    for (const place of this.world.rummagePlacesAt(target)) this.#rummageAt(place);
+    for (const { shirtId } of this.world.displaysAt(target)) this.#offerNew(shirtId);
   }
 
   #talkTo(person) {
@@ -84,15 +87,20 @@ export class TownScreen {
     this.game.say(rival.lines.challenge);
   }
 
-  #searchRail(railId) {
+  #rummageAt({ id, sourceName }) {
     const { progress, random, now } = this.game;
-    if (!progress.isRailStocked(railId, now())) {
+    if (!progress.isStocked(id, now())) {
       this.game.say(["You've been through this one. Give them time to restock."]);
       return;
     }
-    progress.markRailSearched(railId, now());
-    const outcome = rummage(random);
+    progress.markSearched(id, now());
+    const outcome = rummage(SOURCES[sourceName], random);
     this.#reactions[outcome.kind](outcome);
     this.game.save();
+  }
+
+  #offerNew(shirtId) {
+    const copy = { shirtId, condition: 'Mint' };
+    this.game.show(new OfferScreen(this.game, { copy, price: priceOf(copy), canHaggle: false }));
   }
 }

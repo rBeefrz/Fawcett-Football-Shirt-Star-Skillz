@@ -1,19 +1,32 @@
 import { shirtWithId } from './shirts.js';
 
 export const REVEAL_MS = 700;
-const CHOICES = ['Buy', 'Leave'];
+export const HAGGLE_SUCCESS_CHANCE = 0.6;
+const HAGGLED_PRICE_FRACTION = 0.7;
+const OFFENDED_SURCHARGE = 1;
 
-/** A shirt has been found: buy it or put it back. */
+/** A shirt is for sale: buy it, leave it or, at some places, haggle once. */
 export class OfferScreen {
   kind = 'offer';
-  choices = CHOICES;
   choiceIndex = 0;
   shownForMs = 0;
 
-  constructor(game, copy) {
+  #choiceActions = {
+    Buy: () => this.#buy(),
+    Haggle: () => this.#haggle(),
+    Leave: () => this.#leave(),
+  };
+
+  constructor(game, { copy, price, canHaggle }) {
     this.game = game;
     this.copy = copy;
+    this.price = price;
+    this.canHaggle = canHaggle;
     this.shirt = shirtWithId(copy.shirtId);
+  }
+
+  get choices() {
+    return this.canHaggle ? ['Buy', 'Haggle', 'Leave'] : ['Buy', 'Leave'];
   }
 
   get revealProgress() {
@@ -28,15 +41,14 @@ export class OfferScreen {
     this.shownForMs += elapsedMs;
   }
 
-  pressDirection() {
-    this.choiceIndex = (this.choiceIndex + 1) % this.choices.length;
+  pressDirection(direction) {
+    const step = direction === 'right' || direction === 'down' ? 1 : -1;
+    this.choiceIndex = (this.choiceIndex + step + this.choices.length) % this.choices.length;
   }
 
   /** Ignored during the reveal, so an eager key press can't buy a shirt unseen. */
   pressAction() {
-    if (!this.isRevealed) return;
-    if (this.choices[this.choiceIndex] === 'Buy') this.#buy();
-    else this.#leave();
+    if (this.isRevealed) this.#choiceActions[this.choices[this.choiceIndex]]();
   }
 
   pressMenu() {
@@ -44,21 +56,33 @@ export class OfferScreen {
   }
 
   #buy() {
-    const { game, copy, shirt } = this;
-    const shortfall = game.progress.poundsShortFor(copy);
+    const { game, copy, price, shirt } = this;
+    const shortfall = Math.max(0, price - game.progress.pounds);
     if (shortfall > 0) {
       game.say([`You're £${shortfall} short. Gutting.`]);
       return;
     }
-    const isNew = game.progress.copiesOf(shirt.id).length === 0;
-    game.progress.buy(copy);
+    const isNew = !game.progress.owns(shirt.id);
+    game.progress.buy(copy, price);
     game.save();
     game.returnToTown();
     game.say([isNew ? `${shirt.name} is in the Kit Bag! Press X to admire it.` : `Another ${shirt.name}! You can sell the spare from the Kit Bag.`]);
   }
 
+  #haggle() {
+    this.canHaggle = false;
+    this.choiceIndex = 0;
+    if (this.game.random() < HAGGLE_SUCCESS_CHANCE) {
+      this.price = Math.max(1, Math.floor(this.price * HAGGLED_PRICE_FRACTION));
+      this.game.say([`"Go on then, £${this.price}. You're robbing me!"`]);
+    } else {
+      this.price += OFFENDED_SURCHARGE;
+      this.game.say([`"How dare you! It's £${this.price} now."`]);
+    }
+  }
+
   #leave() {
     this.game.returnToTown();
-    this.game.say(['You put it back on the rail.']);
+    this.game.say(['You leave it for someone else.']);
   }
 }

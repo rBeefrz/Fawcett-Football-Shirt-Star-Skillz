@@ -1,18 +1,4 @@
-import { CONDITIONS, RARITIES, SHIRTS } from './shirts.js';
-
-const OUTCOMES = {
-  shirt: { likelihood: 60 },
-  junk: { likelihood: 28 },
-  coins: { likelihood: 12 },
-};
-
-const JUNK = [
-  'A tea towel of the Isle of Wight. Not a shirt.',
-  'One shin pad. Left leg. Slightly warm.',
-  'A signed photo of a referee. Nobody wants this.',
-  'A scarf that says HALF AND HALF. You put it back quickly.',
-  'A replica shirt! No, wait. A pillowcase.',
-];
+import { CLUB_SHIRTS, priceOf } from './shirts.js';
 
 const LARGEST_COIN_FIND = 3;
 
@@ -34,16 +20,17 @@ export function pickWeighted(table, random) {
 }
 
 const FINDERS = {
-  shirt(random) {
-    const rarity = pickWeighted(RARITIES, random);
-    const { id } = pickFrom(SHIRTS.filter((shirt) => shirt.rarity === rarity), random);
-    return { copy: { shirtId: id, condition: pickWeighted(CONDITIONS, random) } };
+  shirt({ rarities, conditions, priceMultiplier, canHaggle }, random) {
+    const rarity = pickWeighted(rarities, random);
+    const { id } = pickFrom(CLUB_SHIRTS.filter((shirt) => shirt.rarity === rarity), random);
+    const copy = { shirtId: id, condition: pickWeighted(conditions, random) };
+    return { offer: { copy, price: Math.max(1, Math.round(priceOf(copy) * priceMultiplier)), canHaggle } };
   },
-  junk: (random) => ({ description: pickFrom(JUNK, random) }),
-  coins: (random) => ({ pounds: 1 + Math.floor(random() * LARGEST_COIN_FIND) }),
+  junk: ({ junk }, random) => ({ description: pickFrom(junk, random) }),
+  coins: (source, random) => ({ pounds: 1 + Math.floor(random() * LARGEST_COIN_FIND) }),
 };
 
-export function rummage(random) {
-  const kind = pickWeighted(OUTCOMES, random);
-  return { kind, ...FINDERS[kind](random) };
+export function rummage(source, random) {
+  const kind = pickWeighted(source.outcomes, random);
+  return { kind, ...FINDERS[kind](source, random) };
 }

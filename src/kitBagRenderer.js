@@ -50,11 +50,8 @@ function drawPreview({ pixels, sharp, shirtArtwork }, shirt, isOwned) {
   drawText(pixels, '?', PREVIEW.left + PREVIEW.size / 2 - 3, PREVIEW.top + PREVIEW.size / 2 - 4);
 }
 
-function describeSelection(shirt, copies) {
-  if (copies.length === 0) {
-    const hint = shirt.rarity === 'legendary' ? 'Look out for traders!' : 'Keep rummaging!';
-    return ['Not found yet.', hint, 'X: close'];
-  }
+function describeSelection(shirt, copies, hint) {
+  if (copies.length === 0) return ['Not found yet.', hint, 'X: close'];
   const best = copies[copies.length - 1];
   const spareOption = copies.length > 1 ? `Z: sell 1 of ${copies.length}, £${resaleValueOf(copies[0])}` : 'X: close';
   return [shirt.name, `${best.condition}, ${shirt.rarity}`, spareOption];
@@ -70,5 +67,5 @@ export function renderKitBag(layers, screen) {
   });
   const copies = progress.copiesOf(selectedShirt.id);
   drawPreview(layers, selectedShirt, copies.length > 0);
-  drawTextBox(layers.pixels, describeSelection(selectedShirt, copies));
+  drawTextBox(layers.pixels, describeSelection(selectedShirt, copies, collection.hint));
 }

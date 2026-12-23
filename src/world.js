@@ -1,3 +1,4 @@
+import { BUILDINGS } from './buildings.js';
 import { neighbourOf } from './directions.js';
 
 const WALKABLE_TILES = new Set(['.', ',', 'f', 'p', '_', 'm']);
@@ -6,13 +7,19 @@ const SHIRT_RAIL_TILE = 'h';
 
 const isAt = (position) => (thing) => thing.x === position.x && thing.y === position.y;
 
+function covers({ name, x, y }, position) {
+  const { width, height } = BUILDINGS[name];
+  return position.x >= x && position.x < x + width && position.y >= y && position.y < y + height;
+}
+
 export class World {
-  constructor(id, { rows, buildings, traderSpots, people, notices, warps }) {
+  constructor(id, { rows, buildings, displays, traderSpots, people, notices, warps }) {
     this.id = id;
     this.rows = rows;
     this.width = rows[0].length;
     this.height = rows.length;
     this.buildings = buildings;
+    this.displays = displays;
     this.traderSpots = traderSpots;
     this.people = people.map((person) => ({ ...person }));
     this.notices = notices;
@@ -30,13 +37,21 @@ export class World {
     return this.rows[position.y][position.x];
   }
 
-  /** A name for one tile that is unique across every map. */
-  idOf({ x, y }) {
-    return `${this.id}:${x},${y}`;
+  /** Places to rummage at a position: `id` is unique across every map, `sourceName` says what kind. */
+  rummagePlacesAt(position) {
+    if (!this.contains(position)) return [];
+    if (this.tileAt(position) === SHIRT_RAIL_TILE) return [{ id: this.#idOf(position), sourceName: 'charityRail' }];
+    return this.buildings
+      .filter((building) => BUILDINGS[building.name].sourceName && covers(building, position))
+      .map((building) => ({ id: this.#idOf(building), sourceName: BUILDINGS[building.name].sourceName }));
   }
 
-  isShirtRail(position) {
-    return this.contains(position) && this.tileAt(position) === SHIRT_RAIL_TILE;
+  displaysAt(position) {
+    return this.displays.filter(isAt(position));
+  }
+
+  #idOf({ x, y }) {
+    return `${this.id}:${x},${y}`;
   }
 
   isWalkable(position) {

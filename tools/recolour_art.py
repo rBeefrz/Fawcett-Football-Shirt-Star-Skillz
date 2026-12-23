@@ -39,6 +39,15 @@ RED_BOOTS = {"lightest": PAPER, "light": RED, "dark": "#a02020", "darkest": INK}
 TRADER_COAT = {"lightest": PAPER, "light": "#c88850", "dark": "#905030", "darkest": INK}
 TRADER_SHIRTS = {"lightest": YELLOW, "light": RED, "dark": BLUE, "darkest": INK}
 
+ORANGE_SHOPFRONT = {"lightest": PAPER, "light": "#f8a030", "dark": "#c06010", "darkest": INK}
+CHARCOAL_ROOF = {"lightest": "#a8a8b8", "light": "#888898", "dark": "#585868", "darkest": "#303040"}
+AWNING = {"lightest": PAPER, "light": PAPER, "dark": RED, "darkest": INK}
+STALL_TABLE = {"lightest": "#78c8f8", "light": "#c88850", "dark": "#905030", "darkest": INK}
+STALL_SHIRTS = {"lightest": YELLOW, "light": YELLOW, "dark": BLUE, "darkest": "#702028"}
+CAR_PAINT = {"lightest": PAPER, "light": "#58c0b0", "dark": "#288080", "darkest": INK}
+CAR_GLASS = {"lightest": PAPER, "light": "#c8f0f8", "dark": "#78c8f8", "darkest": INK}
+BOOT_SHIRTS = {"lightest": PAPER, "light": YELLOW, "dark": RED, "darkest": INK}
+
 # Bounds are inclusive pixels in the game-sized image.
 Region = namedtuple("Region", "left top right bottom ramp")
 Artwork = namedtuple("Artwork", "source target size base_ramp regions")
@@ -56,6 +65,21 @@ ARTWORK = [
         Region(53, 37, 61, 45, WINDOW_PANES),
         Region(34, 36, 44, 50, RED_DOOR),
         Region(32, 51, 47, 55, STONE),
+    ]),
+    Artwork("tile-charity-shop-front", "buildings/sports-shop-front", (96, 64), ORANGE_SHOPFRONT, [
+        Region(0, 0, 95, 18, CHARCOAL_ROOF),
+        Region(17, 33, 40, 53, SHIRT_WINDOW),
+        Region(47, 33, 61, 57, RED_DOOR),
+        Region(16, 22, 78, 30, BLANK_SIGN),
+    ]),
+    Artwork("tile-market-stall", "buildings/market-stall", (48, 32), STALL_TABLE, [
+        Region(0, 0, 47, 11, AWNING),
+        Region(8, 17, 38, 20, STALL_SHIRTS),
+    ]),
+    Artwork("tile-car-boot", "buildings/car-boot", (32, 32), CAR_PAINT, [
+        Region(9, 5, 24, 8, CAR_GLASS),
+        Region(9, 14, 22, 18, BOOT_SHIRTS),
+        Region(8, 23, 24, 29, BOOT_SHIRTS),
     ]),
     Artwork("portrait-rival", "portraits/rival", (56, 56), PURPLE_KIT, [
         Region(0, 0, 55, 11, HAIR),

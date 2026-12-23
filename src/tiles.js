@@ -28,7 +28,6 @@ const TILE_ART = {
     ...LAWN, [PLASTER.light, 4, 0, 1, 16], [PLASTER.light, 8, 0, 1, 16],
     [PLASTER.light, 0, 4, 14, 1], [PLASTER.light, 0, 10, 14, 1], [INK, 12, 0, 4, 16], [PAPER, 13, 0, 2, 16],
   ],
-  b: [fill(SAND.lightest), [INK, 2, 10, 2, 5], [INK, 12, 10, 2, 5], [INK, 0, 4, 16, 7], [RED, 0, 5, 16, 5], [PAPER, 1, 5, 4, 5], [PAPER, 9, 5, 4, 5]],
   '#': [fill(TEAL.light), [TEAL.lightest, 0, 0, 16, 2], [TEAL.dark, 0, 12, 16, 3], [TEAL.darkest, 0, 15, 16, 1]],
   _: FLOOR,
   h: [
@@ -41,6 +40,7 @@ const TILE_ART = {
     [RED, 2, 2, 3, 5], [YELLOW, 6, 3, 3, 4], [TEAL.lightest, 11, 1, 2, 6], [PINK, 3, 10, 5, 5], [WATER.light, 10, 11, 4, 4],
   ],
   c: [fill(WOOD.light), [WOOD.lightest, 0, 0, 16, 9], [WOOD.darkest, 0, 9, 16, 1], [WOOD.dark, 0, 10, 16, 6]],
+  M: [...FLOOR, [INK, 1, 11, 14, 5], [PAPER, 2, 12, 12, 3]],
   m: [...FLOOR, [BRICK.darkest, 1, 3, 14, 10], [BRICK.light, 3, 5, 10, 6]],
 };
 

@@ -30,6 +30,7 @@ const LOOKS = {
   kid: { o: INK, h: WOOD.dark, s: SKIN, k: YELLOW, l: BLUE },
   rival: { o: INK, h: YELLOW, s: SKIN, k: PURPLE, l: PAPER },
   trader: { o: INK, h: WOOD.darkest, s: SKIN, k: WOOD.dark, l: INK },
+  clerk: { o: INK, h: INK, s: SKIN, k: RED, l: GREY },
   shopkeeper: { o: INK, h: WOOD.light, s: SKIN, k: PINK, l: GREY },
 };
 

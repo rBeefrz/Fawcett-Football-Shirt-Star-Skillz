@@ -23,26 +23,37 @@ export const WORLD_CUP_SHIRTS = [
   { id: 'spain-2010', name: 'Spain 2010', nickname: 'Spain', year: 2010, rarity: 'legendary', prestige: 92, titles: 1, loudness: 45, tale: 'Pass, pass, pass, pass. Then, in extra time, a goal.' },
 ];
 
-export const COLLECTIONS = [
-  { title: 'CLUBS', shirts: CLUB_SHIRTS },
-  { title: 'WORLD CUP', shirts: WORLD_CUP_SHIRTS },
+/** Sold new at the sports shop. */
+export const MODERN_SHIRTS = [
+  { id: 'manchester-silly', name: 'Manchester Silly', nickname: 'Silly', year: 2024, rarity: 'modern', prestige: 86, titles: 10, loudness: 40 },
+  { id: 'paris-saint-german', name: 'Paris Saint-German', nickname: 'Paris', year: 2024, rarity: 'modern', prestige: 84, titles: 13, loudness: 62 },
+  { id: 'bayern-munchies', name: 'Bayern Munchies', nickname: 'Munchies', year: 2024, rarity: 'modern', prestige: 92, titles: 33, loudness: 48 },
+  { id: 'juventoast', name: 'Juventoast', nickname: 'Juventoast', year: 2024, rarity: 'modern', prestige: 87, titles: 35, loudness: 58 },
+  { id: 'inter-yermami', name: 'Inter Yermami', nickname: 'Yermami', year: 2024, rarity: 'modern', prestige: 60, titles: 1, loudness: 96 },
+  { id: 'wrecks-ham', name: 'Wrecks-Ham', nickname: 'Wrecks-Ham', year: 2024, rarity: 'modern', prestige: 55, titles: 3, loudness: 44 },
 ];
 
-export const SHIRTS = [...CLUB_SHIRTS, ...WORLD_CUP_SHIRTS];
+export const COLLECTIONS = [
+  { title: 'CLUBS', shirts: CLUB_SHIRTS, hint: 'Keep rummaging!' },
+  { title: 'WORLD CUP', shirts: WORLD_CUP_SHIRTS, hint: 'Look out for traders!' },
+  { title: 'MODERN', shirts: MODERN_SHIRTS, hint: 'Try the sports shop!' },
+];
 
-/** Likelihood is the chance of turning up in a rummage. */
+export const SHIRTS = COLLECTIONS.flatMap(({ shirts }) => shirts);
+
 export const RARITIES = {
-  legendary: { likelihood: 0, basePrice: 50, points: 100 },
-  common: { likelihood: 60, basePrice: 4, points: 30 },
-  uncommon: { likelihood: 28, basePrice: 6, points: 60 },
-  rare: { likelihood: 12, basePrice: 10, points: 90 },
+  modern: { basePrice: 14, points: 10 },
+  common: { basePrice: 4, points: 30 },
+  uncommon: { basePrice: 6, points: 60 },
+  rare: { basePrice: 10, points: 90 },
+  legendary: { basePrice: 50, points: 100 },
 };
 
 export const CONDITIONS = {
-  'Curry stain': { likelihood: 25, priceMultiplier: 0.5, points: 20 },
-  Bobbled: { likelihood: 35, priceMultiplier: 0.75, points: 45 },
-  Good: { likelihood: 30, priceMultiplier: 1, points: 70 },
-  Mint: { likelihood: 10, priceMultiplier: 1.5, points: 100 },
+  'Curry stain': { priceMultiplier: 0.5, points: 20 },
+  Bobbled: { priceMultiplier: 0.75, points: 45 },
+  Good: { priceMultiplier: 1, points: 70 },
+  Mint: { priceMultiplier: 1.5, points: 100 },
 };
 
 const RESALE_FRACTION = 0.5;

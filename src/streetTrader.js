@@ -42,7 +42,7 @@ export class StreetTrader {
     this.#world.addPerson(this.person);
     this.isInTown = true;
     this.#nextChangeAt = now() + VISIT_MS;
-    this.#game.say(['Psst! A stranger in a long coat has slipped into town...']);
+    this.#game.say(['Psst! A stranger in a long coat has slipped into Nutmeg Town...']);
   }
 
   #scheduleArrival() {

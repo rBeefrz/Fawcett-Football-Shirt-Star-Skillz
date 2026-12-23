@@ -3,10 +3,11 @@ import { existsSync } from 'node:fs';
 import { test } from 'node:test';
 import { Game } from '../src/game.js';
 import { MAPS } from '../src/maps.js';
-import { REVEAL_MS } from '../src/offerScreen.js';
+import { HAGGLE_SUCCESS_CHANCE, OfferScreen, REVEAL_MS } from '../src/offerScreen.js';
 import { Progress, RESTOCK_MS, STARTING_POUNDS } from '../src/progress.js';
 import { pickWeighted, rummage } from '../src/rummage.js';
-import { artworkPathOf, CLUB_SHIRTS, CONDITIONS, priceOf, resaleValueOf, SHIRTS } from '../src/shirts.js';
+import { artworkPathOf, CLUB_SHIRTS, CONDITIONS, MODERN_SHIRTS, priceOf, resaleValueOf, SHIRTS } from '../src/shirts.js';
+import { SOURCES } from '../src/sources.js';
 import { loadProgress, saveProgress } from '../src/storage.js';
 
 const FACING_A_RAIL = { mapId: 'charityShop', x: 1, y: 2, facing: 'up' };
@@ -109,7 +110,7 @@ test('no shirt can be resold for more than it cost', () => {
 
 test('progress survives saving and loading', () => {
   const storage = memoryStorage();
-  const progress = new Progress({ pounds: 7, copies: [MINT_CHELSKI], railSearchTimes: { rail: 5 } });
+  const progress = new Progress({ pounds: 7, copies: [MINT_CHELSKI], searchTimes: { rail: 5 } });
   saveProgress(storage, progress);
   assert.deepEqual(loadProgress(storage), progress);
 });
@@ -127,10 +128,58 @@ test('weighted picks follow their likelihoods', () => {
 test('rummaging finds every club shirt and nothing else', () => {
   const found = new Set();
   for (let attempt = 0; attempt < 5000; attempt++) {
-    const outcome = rummage(Math.random);
-    if (outcome.kind === 'shirt') found.add(outcome.copy.shirtId);
+    const outcome = rummage(SOURCES.charityRail, Math.random);
+    if (outcome.kind === 'shirt') found.add(outcome.offer.copy.shirtId);
   }
   assert.deepEqual([...found].sort(), CLUB_SHIRTS.map(({ id }) => id).sort());
+});
+
+function marketOffer(random) {
+  const { game, progress } = shopVisit({ random });
+  game.show(new OfferScreen(game, { copy: GOOD_CHELSKI, price: 10, canHaggle: true }));
+  finishReveal(game);
+  game.pressDirection('right');
+  game.pressAction();
+  closeDialogue(game);
+  return { game, progress };
+}
+
+test('a good haggle lowers the price the player pays', () => {
+  const { game, progress } = marketOffer(() => 0);
+  game.pressAction();
+  assert.equal(progress.pounds, STARTING_POUNDS - 7);
+});
+
+test('a bad haggle raises the price, and nobody can haggle twice', () => {
+  const { game } = marketOffer(() => HAGGLE_SUCCESS_CHANCE);
+  assert.equal(game.screen.price, 11);
+  assert.deepEqual(game.screen.choices, ['Buy', 'Leave']);
+});
+
+test('car boots turn up more rare shirts than charity shops, and more stains', () => {
+  const SEARCHES = 20000;
+  const tally = (source) => {
+    const copies = Array.from({ length: SEARCHES }, () => rummage(source, Math.random))
+      .filter(({ kind }) => kind === 'shirt').map(({ offer }) => offer.copy);
+    const rareIds = CLUB_SHIRTS.filter(({ rarity }) => rarity === 'rare').map(({ id }) => id);
+    return {
+      rares: copies.filter(({ shirtId }) => rareIds.includes(shirtId)).length,
+      stains: copies.filter(({ condition }) => condition === 'Curry stain').length,
+    };
+  };
+  const carBoot = tally(SOURCES.carBoot);
+  const charity = tally(SOURCES.charityRail);
+  assert.ok(carBoot.rares > charity.rares);
+  assert.ok(carBoot.stains > charity.stains);
+});
+
+test('the sports shop displays every modern shirt, always mint', () => {
+  assert.deepEqual(MAPS.sportsShop.displays.map(({ shirtId }) => shirtId).sort(), MODERN_SHIRTS.map(({ id }) => id).sort());
+  const game = new Game(MAPS, { mapId: 'sportsShop', x: 1, y: 2, facing: 'up' }, {
+    progress: new Progress(), save() {}, random: () => 0, now: () => 0,
+  });
+  game.pressAction();
+  assert.equal(game.screen.copy.condition, 'Mint');
 });
 
 test('every shirt has artwork', () => {

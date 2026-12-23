@@ -45,6 +45,20 @@ test('the player can walk from home into the charity shop and back out', () => {
   assert.deepEqual(positionOf(game), { x: 15, y: 6 });
 });
 
+test('the south road leads to Stoppage-on-Sea and back', () => {
+  const game = gameAt({ x: 9, y: 16 });
+  walk(game, 'down');
+  assert.equal(game.town.world, game.town.worlds.stoppageOnSea);
+  walk(game, 'up');
+  assert.equal(game.town.world, game.town.worlds.nutmegTown);
+});
+
+test('the player can walk from the south road into the sports shop', () => {
+  const game = gameAt({ mapId: 'stoppageOnSea', x: 9, y: 1 });
+  walk(game, ...Array(6).fill('down'), ...Array(4).fill('left'), 'up', 'up');
+  assert.equal(game.town.world, game.town.worlds.sportsShop);
+});
+
 test('talking turns the person around and pauses walking', () => {
   const game = gameAt({ x: 7, y: 9, facing: 'right' });
   game.pressAction();

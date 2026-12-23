@@ -40,9 +40,10 @@ A football shirt hunting RPG in the style of Pokemon Red, Blue and Yellow.
 
 | Source | Shirts |
 |---|---|
-| Shops | Modern, more expensive |
-| Markets | To be decided |
-| Charity shops and car boot sales | Rarer finds |
+| Sports shop | Modern shirts, always mint, on permanent display at full price |
+| Market | Nicer condition, higher prices. One haggle per shirt, which can backfire |
+| Charity shop | A bit of everything |
+| Car boot sale | Cheap, scruffy and mostly junk, with the best chance of a rare shirt |
 | Traders met in the street | National and vintage shirts, available nowhere else |
 
 ## Roadmap
@@ -51,4 +52,5 @@ A football shirt hunting RPG in the style of Pokemon Red, Blue and Yellow.
 2. Done: finding shirts, with rummaging, money and the Kit Bag
 3. Done: Shirt Showdowns, with Tarquin as the first rival collector
 4. Done: street traders and the World Cup collection
-5. More towns, markets, car boots and the first stadium
+5. Done: Stoppage-on-Sea, with a car boot sale, market and sports shop
+6. The first stadium, its boss collector and a badge

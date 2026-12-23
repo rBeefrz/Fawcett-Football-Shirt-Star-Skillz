@@ -1,4 +1,4 @@
-import { CONDITIONS, priceOf, resaleValueOf } from './shirts.js';
+import { CONDITIONS, resaleValueOf } from './shirts.js';
 
 export const STARTING_POUNDS = 20;
 export const RESTOCK_MS = 2 * 60 * 1000;
@@ -9,10 +9,10 @@ const byWorstCondition = (one, other) => (
 
 /** Everything about a playthrough that is worth saving. */
 export class Progress {
-  constructor({ pounds = STARTING_POUNDS, copies = [], railSearchTimes = {}, wins = {} } = {}) {
+  constructor({ pounds = STARTING_POUNDS, copies = [], searchTimes = {}, wins = {} } = {}) {
     this.pounds = pounds;
     this.copies = copies;
-    this.railSearchTimes = railSearchTimes;
+    this.searchTimes = searchTimes;
     this.wins = wins;
   }
 
@@ -25,13 +25,8 @@ export class Progress {
     return new Set(this.copies.map(({ shirtId }) => shirtId)).size;
   }
 
-  poundsShortFor(copy) {
-    return Math.max(0, priceOf(copy) - this.pounds);
-  }
-
-  buy(copy) {
-    if (this.poundsShortFor(copy) > 0) throw new Error(`Cannot afford ${copy.shirtId}`);
-    this.spend(priceOf(copy));
+  buy(copy, price) {
+    this.spend(price);
     this.copies.push(copy);
   }
 
@@ -78,11 +73,11 @@ export class Progress {
     return shirtIds.map((shirtId) => this.copiesOf(shirtId).pop());
   }
 
-  isRailStocked(railId, now) {
-    return !(railId in this.railSearchTimes) || now - this.railSearchTimes[railId] >= RESTOCK_MS;
+  isStocked(placeId, now) {
+    return !(placeId in this.searchTimes) || now - this.searchTimes[placeId] >= RESTOCK_MS;
   }
 
-  markRailSearched(railId, now) {
-    this.railSearchTimes[railId] = now;
+  markSearched(placeId, now) {
+    this.searchTimes[placeId] = now;
   }
 }
