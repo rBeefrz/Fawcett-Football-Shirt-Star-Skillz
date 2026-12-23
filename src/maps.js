@@ -70,14 +70,12 @@ export const MAPS = {
         x: 7, y: 2, facing: 'down', look: 'shopkeeper',
         speech: [
           'VOLUNTEER: Hello love! Welcome to Second Half.',
-          "We're still sorting the donations. Come back soon for a proper rummage!",
+          'Have a good rummage through the rails. We restock every couple of minutes.',
+          'Got two the same? Sell your spare from the Kit Bag. Press X to open it.',
         ],
       },
     ],
-    notices: [
-      { x: 2, y: 4, text: ['A rail of old shirts. One smells faintly of half-time oranges.'] },
-      { x: 3, y: 4, text: ['Borechester Utd, away, size XXS. Not today.'] },
-    ],
+    notices: [],
     warps: [
       { x: 4, y: 8, destination: { mapId: 'nutmegTown', x: 14, y: 6, facing: 'down' } },
     ],

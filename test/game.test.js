@@ -3,8 +3,10 @@ import { test } from 'node:test';
 import { Game } from '../src/game.js';
 import { MAPS, START } from '../src/maps.js';
 import { STEP_DURATION_MS } from '../src/player.js';
+import { Progress } from '../src/progress.js';
 
-const gameAt = (placement) => new Game(MAPS, { ...START, ...placement });
+const services = () => ({ progress: new Progress(), save() {}, random: () => 0, now: () => 0 });
+const gameAt = (placement) => new Game(MAPS, { ...START, ...placement }, services());
 
 function walk(game, ...directions) {
   for (const direction of directions) {
@@ -13,7 +15,7 @@ function walk(game, ...directions) {
   }
 }
 
-const positionOf = ({ player }) => ({ x: player.x, y: player.y });
+const positionOf = ({ town: { player } }) => ({ x: player.x, y: player.y });
 
 test('the player walks one tile per step', () => {
   const game = gameAt({ x: 5, y: 7 });
@@ -25,7 +27,7 @@ test('trees block the player, who still turns to face them', () => {
   const game = gameAt({ x: 1, y: 1 });
   walk(game, 'left');
   assert.deepEqual(positionOf(game), { x: 1, y: 1 });
-  assert.equal(game.player.facing, 'left');
+  assert.equal(game.town.player.facing, 'left');
 });
 
 test('people block the player', () => {
@@ -37,16 +39,16 @@ test('people block the player', () => {
 test('the player can walk from home into the charity shop and back out', () => {
   const game = gameAt({});
   walk(game, 'down', ...Array(9).fill('right'), 'up', 'up');
-  assert.equal(game.world, game.worlds.charityShop);
+  assert.equal(game.town.world, game.town.worlds.charityShop);
   walk(game, 'down');
-  assert.equal(game.world, game.worlds.nutmegTown);
+  assert.equal(game.town.world, game.town.worlds.nutmegTown);
   assert.deepEqual(positionOf(game), { x: 14, y: 6 });
 });
 
 test('talking turns the person around and pauses walking', () => {
   const game = gameAt({ x: 7, y: 9, facing: 'right' });
   game.pressAction();
-  assert.equal(game.world.peopleAt({ x: 8, y: 9 })[0].facing, 'left');
+  assert.equal(game.town.world.peopleAt({ x: 8, y: 9 })[0].facing, 'left');
   walk(game, 'left');
   assert.deepEqual(positionOf(game), { x: 7, y: 9 });
 });

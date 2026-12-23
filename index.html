@@ -8,8 +8,11 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <canvas id="screen" width="160" height="144" aria-label="Game screen"></canvas>
-  <p>Arrow keys or WASD to walk. Z, Space or Enter to talk and inspect.</p>
+  <div class="screen" role="img" aria-label="Game screen">
+    <canvas id="pixel-layer" width="160" height="144"></canvas>
+    <canvas id="sharp-layer" width="960" height="864"></canvas>
+  </div>
+  <p>Arrow keys or WASD to walk. Z, Space or Enter to talk and rummage. X for the Kit Bag.</p>
   <script type="module" src="src/main.js"></script>
 </body>
 </html>

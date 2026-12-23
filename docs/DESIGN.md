@@ -13,6 +13,13 @@ A football shirt hunting RPG in the style of Pokemon Red, Blue and Yellow.
 - **The world** is Game Boy Color style pixel art: bright, flat colours and chunky pixels.
 - **Shirts** are high-detail, full-colour illustrations, so finding one feels special.
 
+## Shirts
+
+- **Types:** Retro, Flashy, Stripes and Classy.
+- **Rarity:** common, uncommon or rare. It sets the base price and how often the shirt turns up.
+- **Condition:** curry stain, bobbled, good or mint. It changes the price, and later the strength in battle.
+- **Money:** the player starts with £20. Spares sell for about half their price.
+
 ## Where shirts come from
 
 | Source | Shirts |
@@ -24,8 +31,8 @@ A football shirt hunting RPG in the style of Pokemon Red, Blue and Yellow.
 
 ## Roadmap
 
-1. Nutmeg Town: walking, talking, one charity shop to enter
-2. Finding shirts: rummaging, money, a collection screen
+1. Done: Nutmeg Town, with walking, talking and one charity shop to enter
+2. Done: finding shirts, with rummaging, money and the Kit Bag
 3. Battles and rival collectors
 4. Street traders
 5. More towns, markets, car boots and the first stadium

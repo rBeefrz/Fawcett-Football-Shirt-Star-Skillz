@@ -19,7 +19,7 @@ for (const [mapId, map] of Object.entries(MAPS)) {
 
   test(`${mapId} warps arrive on walkable tiles`, () => {
     for (const { destination } of map.warps) {
-      assert.ok(new World(MAPS[destination.mapId]).isWalkable(destination));
+      assert.ok(new World(destination.mapId, MAPS[destination.mapId]).isWalkable(destination));
     }
   });
 
@@ -33,5 +33,5 @@ for (const [mapId, map] of Object.entries(MAPS)) {
 }
 
 test('the game starts on a walkable tile', () => {
-  assert.ok(new World(MAPS[START.mapId]).isWalkable(START));
+  assert.ok(new World(START.mapId, MAPS[START.mapId]).isWalkable(START));
 });

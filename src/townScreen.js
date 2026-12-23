@@ -1,0 +1,81 @@
+import { DIRECTIONS } from './directions.js';
+import { KitBagScreen } from './kitBagScreen.js';
+import { OfferScreen } from './offerScreen.js';
+import { Player } from './player.js';
+import { rummage } from './rummage.js';
+import { World } from './world.js';
+
+export class TownScreen {
+  kind = 'town';
+
+  #reactions = {
+    shirt: ({ copy }) => this.game.show(new OfferScreen(this.game, copy)),
+    junk: ({ description }) => this.game.say([description]),
+    coins: ({ pounds }) => {
+      this.game.progress.earn(pounds);
+      this.game.say([`You found £${pounds} in a pocket! Finders keepers.`]);
+    },
+  };
+
+  constructor(game, maps, start) {
+    this.game = game;
+    this.worlds = Object.fromEntries(
+      Object.entries(maps).map(([mapId, map]) => [mapId, new World(mapId, map)]),
+    );
+    this.world = this.worlds[start.mapId];
+    this.player = new Player(start);
+  }
+
+  update(elapsedMs, heldDirections) {
+    if (this.player.isWalking) this.#continueWalking(elapsedMs);
+    if (!this.player.isWalking && heldDirections.length > 0) {
+      this.player.tryStep(heldDirections[0], this.world);
+    }
+  }
+
+  /** Walking follows held keys in update(), so single presses do nothing here. */
+  pressDirection() {}
+
+  pressAction() {
+    if (!this.player.isWalking) this.#interact();
+  }
+
+  pressMenu() {
+    if (!this.player.isWalking) this.game.show(new KitBagScreen(this.game));
+  }
+
+  #continueWalking(elapsedMs) {
+    this.player.continueStep(elapsedMs);
+    if (this.player.isWalking) return;
+    for (const { destination } of this.world.warpsAt(this.player)) this.#travelTo(destination);
+  }
+
+  #travelTo(destination) {
+    this.world = this.worlds[destination.mapId];
+    this.player.placeAt(destination);
+  }
+
+  #interact() {
+    const target = this.world.interactionTarget(this.player, this.player.facing);
+    for (const person of this.world.peopleAt(target)) this.#talkTo(person);
+    for (const notice of this.world.noticesAt(target)) this.game.say(notice.text);
+    if (this.world.isShirtRail(target)) this.#searchRail(this.world.idOf(target));
+  }
+
+  #talkTo(person) {
+    person.facing = DIRECTIONS[this.player.facing].opposite;
+    this.game.say(person.speech);
+  }
+
+  #searchRail(railId) {
+    const { progress, random, now } = this.game;
+    if (!progress.isRailStocked(railId, now())) {
+      this.game.say(["You've been through this one. Give them time to restock."]);
+      return;
+    }
+    progress.markRailSearched(railId, now());
+    const outcome = rummage(random);
+    this.#reactions[outcome.kind](outcome);
+    this.game.save();
+  }
+}

@@ -2,11 +2,13 @@ import { neighbourOf } from './directions.js';
 
 const WALKABLE_TILES = new Set(['.', ',', 'f', 'p', '_', 'm']);
 const COUNTER_TILE = 'c';
+const SHIRT_RAIL_TILE = 'h';
 
 const isAt = (position) => (thing) => thing.x === position.x && thing.y === position.y;
 
 export class World {
-  constructor({ rows, people, notices, warps }) {
+  constructor(id, { rows, people, notices, warps }) {
+    this.id = id;
     this.rows = rows;
     this.width = rows[0].length;
     this.height = rows.length;
@@ -24,6 +26,15 @@ export class World {
       throw new RangeError(`No tile at (${position.x}, ${position.y})`);
     }
     return this.rows[position.y][position.x];
+  }
+
+  /** A name for one tile that is unique across every map. */
+  idOf({ x, y }) {
+    return `${this.id}:${x},${y}`;
+  }
+
+  isShirtRail(position) {
+    return this.contains(position) && this.tileAt(position) === SHIRT_RAIL_TILE;
   }
 
   isWalkable(position) {

@@ -1,6 +1,6 @@
 /** Classic 5x7 bitmap font: five column bytes per glyph, top pixel in the lowest bit. */
 const FIRST_CHARACTER_CODE = ' '.charCodeAt(0);
-const GLYPHS = [
+const ASCII_GLYPHS = [
   '0000000000 00005F0000 0007000700 147F147F14 242A7F2A12 2313086462 3649562050 0008070300',
   '001C224100 0041221C00 2A1C7F1C2A 08083E0808 0080703000 0808080808 0000606000 2010080402',
   '3E5149453E 00427F4000 7249494946 2141494D33 1814127F10 2745454539 3C4A494931 4121110907',
@@ -13,18 +13,25 @@ const GLYPHS = [
   '7F08040478 00447D4000 2040403D00 7F10284400 00417F4000 7C04780478 7C08040478 3844444438',
   'FC18242418 18242418FC 7C08040408 4854545424 04043F4424 3C4040207C 1C2040201C 3C4030403C',
   '4428102844 4C9090907C 4464544C44',
-].join(' ').split(' ').map((hex) => hex.match(/../g).map((byte) => parseInt(byte, 16)));
+].join(' ').split(' ');
+const POUND_SIGN_GLYPH = '487E494142';
+
+const parseGlyph = (hex) => hex.match(/../g).map((byte) => parseInt(byte, 16));
+const GLYPHS = new Map([
+  ...ASCII_GLYPHS.map((hex, index) => [String.fromCharCode(FIRST_CHARACTER_CODE + index), parseGlyph(hex)]),
+  ['£', parseGlyph(POUND_SIGN_GLYPH)],
+]);
 
 const GLYPH_ADVANCE = 6;
 const GLYPH_HEIGHT = 8;
 
 export function hasGlyphFor(character) {
-  return character.charCodeAt(0) - FIRST_CHARACTER_CODE in GLYPHS;
+  return GLYPHS.has(character);
 }
 
 function drawGlyph(context, character, left, top) {
   if (!hasGlyphFor(character)) throw new Error(`No glyph for "${character}"`);
-  GLYPHS[character.charCodeAt(0) - FIRST_CHARACTER_CODE].forEach((columnBits, column) => {
+  GLYPHS.get(character).forEach((columnBits, column) => {
     for (let row = 0; row < GLYPH_HEIGHT; row++) {
       if (columnBits & (1 << row)) context.fillRect(left + column, top + row, 1, 1);
     }

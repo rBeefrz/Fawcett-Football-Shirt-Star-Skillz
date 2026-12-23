@@ -3,12 +3,15 @@ const DIRECTION_BY_KEY = {
   KeyW: 'up', KeyS: 'down', KeyA: 'left', KeyD: 'right',
 };
 const ACTION_KEYS = new Set(['KeyZ', 'Space', 'Enter']);
+const MENU_KEYS = new Set(['KeyX', 'Escape']);
 
 export class Keyboard {
   #heldKeys = [];
+  #handlers;
 
-  constructor(eventSource, onAction) {
-    eventSource.addEventListener('keydown', (event) => this.#press(event, onAction));
+  constructor(eventSource, { onAction, onMenu, onDirection }) {
+    this.#handlers = { onAction, onMenu, onDirection };
+    eventSource.addEventListener('keydown', (event) => this.#press(event));
     eventSource.addEventListener('keyup', (event) => this.#release(event.code));
     eventSource.addEventListener('blur', () => { this.#heldKeys = []; });
   }
@@ -17,14 +20,21 @@ export class Keyboard {
     return this.#heldKeys.map((key) => DIRECTION_BY_KEY[key]);
   }
 
-  #press(event, onAction) {
+  #press(event) {
     if (event.ctrlKey || event.metaKey || event.altKey) return;
     const isAction = ACTION_KEYS.has(event.code);
+    const isMenu = MENU_KEYS.has(event.code);
     const isDirection = event.code in DIRECTION_BY_KEY;
-    if (isAction || isDirection) event.preventDefault();
+    if (isAction || isMenu || isDirection) event.preventDefault();
     if (event.repeat) return;
-    if (isAction) onAction();
-    if (isDirection) this.#heldKeys = [event.code, ...this.#heldKeys];
+    if (isAction) this.#handlers.onAction();
+    if (isMenu) this.#handlers.onMenu();
+    if (isDirection) this.#pressDirection(event.code);
+  }
+
+  #pressDirection(code) {
+    this.#heldKeys = [code, ...this.#heldKeys];
+    this.#handlers.onDirection(DIRECTION_BY_KEY[code]);
   }
 
   #release(code) {
